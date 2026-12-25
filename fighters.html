@@ -303,12 +303,14 @@ function pname(k){var p=PARTS.filter(function(x){return x[0]===k})[0];return p?(
 function pw(k){var w=PW[k];return w?(AR()?w[1]:w[0]):k}
 
 /* ═════════ SOUND ═════════ */
-var ac=null;function A(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
+var ac=null;function A(){try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume();var o=ac.createOscillator(),g=ac.createGain();g.gain.value=0.0001;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05)}catch(e){ac=null}return ac}
+/* آيفون: الصوت بيتكتم لو زرار الصامت شغال — تشغيل ملف صامت قصير وقت الضغطة بيفتح الصوت */
+function unlock(){try{var a=new Audio('data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');a.setAttribute('playsinline','');a.volume=0.01;var pr=a.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}A()}
 function noise(c,dur){var b=c.createBuffer(1,Math.max(1,c.sampleRate*dur|0),c.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;var s=c.createBufferSource();s.buffer=b;return s}
 function env(g,t0,a,pk,rel){g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(pk,t0+a);g.gain.exponentialRampToValueAtTime(0.0001,t0+a+rel)}
 function nz(c,m,t0,dur,type,f0,f1,pk,a,rel,q){var n=noise(c,dur),f=c.createBiquadFilter(),g=c.createGain();f.type=type;f.Q.value=q||1;f.frequency.setValueAtTime(f0,t0);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t0+dur);n.connect(f).connect(g).connect(m);env(g,t0,a,pk,rel);n.start(t0);n.stop(t0+dur+.05)}
 function tone(c,m,t0,type,f0,f1,pk,a,rel){var o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+a+rel);o.connect(g).connect(m);env(g,t0,a,pk,rel);o.start(t0);o.stop(t0+a+rel+.05)}
-function sfxIntro(T){var c=A();if(!c)return;var t0=c.currentTime,m=c.createGain();m.gain.value=.9;m.connect(c.destination);
+function sfxIntro(T){var c=A();if(!c)return;var t0=c.currentTime+.05,m=c.createGain();m.gain.value=1;m.connect(c.destination);
  nz(c,m,t0+.05,.5,'bandpass',1800,0,.3,.02,.4,.8);tone(c,m,t0+.6,'square',1150,0,.1,.005,.09);tone(c,m,t0+.78,'square',1150,0,.1,.005,.09);
  [1.9,2.3].forEach(function(d){nz(c,m,t0+d,.12,'highpass',2500,0,.4,.003,.1)});
  nz(c,m,t0+T-.75,.75,'bandpass',300,4500,.45,.6,.08,2.5);/* whoosh */
@@ -359,12 +361,12 @@ function intro(full,done){
   if(tt>IMP+(full?2.6:1.1)){end();return}
   raf=requestAnimationFrame(frame)}
  function end(){if(ended)return;ended=true;cancelAnimationFrame(raf);I.style.transition='opacity .45s';I.style.opacity='0';setTimeout(function(){I.style.display='none';done&&done()},460)}
- function go(){size();cracks=mkCracks(W/2,H*.56);var fired=false;T0=performance.now();
+ function go(){if(T0)return;size();cracks=mkCracks(W/2,H*.56);var fired=false;T0=performance.now();
   (function wb(){if(!fired&&performance.now()-T0>=IMP*1000){fired=true;burst(W/2,H*.56);vib([60,40,120])}if(!ended&&!fired)requestAnimationFrame(wb)})();
   raf=requestAnimationFrame(frame);I.addEventListener('click',function sk(e){if(e.target.id==='deploy')return;end()},{once:false})}
  I.style.display='flex';I.style.opacity='1';
  var fontReady=document.fonts&&document.fonts.load?Promise.race([document.fonts.load('400 40px "Black Ops One"'),new Promise(function(r){setTimeout(r,1500)})]):Promise.resolve();
- if(full){$('#deploy').onclick=function(){sfxIntro(IMP);I.classList.add('run');fontReady.then(go)}}
+ if(full){$('#deploy').onclick=function(){unlock();I.classList.add('run');fontReady.then(function(){var c=A();var st=function(){sfxIntro(IMP);go()};if(c&&c.state!=='running'){c.resume().then(st,st);setTimeout(function(){if(!T0)st()},700)}else st()})}}
  else{I.classList.add('run');$('.top',I).style.display='none';fontReady.then(go)}
 }
 
