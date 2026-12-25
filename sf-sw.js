@@ -1,5 +1,5 @@
 /* SAADI FIGHTERS service worker — يفتح البرنامج حتى لو الشبكة ضعيفة، ويجيب آخر نسخة أول ما النت يرجع */
-const C='sf-v1';
+const C='sf-v2';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./fighters.html','./sf-icon-192.png']).catch(()=>{})))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(K=>Promise.all(K.filter(k=>k.startsWith('sf-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
