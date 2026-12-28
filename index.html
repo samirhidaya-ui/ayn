@@ -3584,12 +3584,12 @@ var dm=function(d){try{return d?new Date(d+'T12:00:00').toLocaleDateString('ar-E
 function IT(){try{return items||[]}catch(e){return window.items||[]}}
 function rs(){var c=IT().filter(function(x){return x.kind==='cfclose'&&!x.cfx&&!x.holderId}).map(function(x){return +x.ts||0});return c.length?Math.max.apply(null,c):0}
 function pend(){var r=rs();return IT().filter(function(x){if(!(x.kind==='invoice'&&x.src==='c'&&!x.cfx&&!x.deleted&&!x.holderId&&(+x.ts||0)>=r&&x.pay!=='آجل'))return!1;try{return window.ivAudit(x).lvl==='d'}catch(e){return!1}})}
-function inject(){var cu=document.getElementById('cu');if(!cu||cu.hidden)return;cu.querySelectorAll('.cupend').forEach(function(e){e.remove()});
-var P=pend();if(!P.length)return;var sec=[].slice.call(cu.querySelectorAll('.cusec')).find(function(e){return /حركات عهدة/.test(e.textContent)});if(!sec)return;
+function inject(){var cu=document.getElementById('cu');if(!cu||cu.hidden)return;var old=cu.querySelectorAll('.cupend');
+var P=pend();if(!P.length){old.forEach(function(e){e.remove()});return}var sec=[].slice.call(cu.querySelectorAll('.cusec')).find(function(e){return /حركات عهدة/.test(e.textContent)});if(!sec)return;
 var h=P.map(function(o){var d=null;try{d=window.ivAudit(o).dup}catch(e){}
 return '<div class="cupend" data-pid="'+esc(o.id)+'"><div class="pt" data-popen="'+esc(o.id)+'" role="button"><span><b>'+esc(o.supplierName||'فاتورة')+'</b> <i class="pw">⚠ مستنية قرارك</i><small>'+esc(String(o.note||((o.lines||[])[0]||{}).d||'').slice(0,40))+(o.plate?' · 🚛 '+esc(o.plate):'')+(o.invno?' · رقم '+esc(o.invno):'')+' · '+dm(o.payDay||o.day)+'</small>'+(d?'<small class="sh">شبه: '+esc(d.supplierName||'')+' · '+fm(d.total)+' ريال'+(d.invno?' · رقم '+esc(d.invno):'')+' · '+dm(d.day)+'</small>':'')+'</span><b>'+fm(o.total)+'</b></div>'+
 '<div class="pb"><button type="button" class="ok" data-gdok="'+esc(o.id)+'">✅ تتحسب</button><button type="button" class="ed" data-popen="'+esc(o.id)+'">✏️ تعديل</button><button type="button" class="del" data-gddel="'+esc(o.id)+'">🗑 امسحها</button></div></div>'}).join('');
-sec.insertAdjacentHTML('afterend',h)}
+var sig=P.map(function(o){return o.id+':'+o.total+':'+(o.upd||o.ts)}).join('|');if(old.length&&cu.__pSig===sig&&old[0].previousElementSibling===sec)return;old.forEach(function(e){e.remove()});cu.__pSig=sig;sec.insertAdjacentHTML('afterend',h)}
 var g0=window.__cuGuard;window.__cuGuard=function(){var r='';try{r=g0?g0.apply(this,arguments):''}catch(e){}setTimeout(inject,0);return r};
 document.addEventListener('click',function(e){var p=e.target.closest('[data-popen]');if(p&&window.__cuOpenInv){e.stopPropagation();window.__cuOpenInv(p.dataset.popen)}},true);
 }();</script>
