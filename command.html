@@ -104,11 +104,11 @@ button{font-family:inherit;cursor:pointer}
 .live i{width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:bl 1.2s infinite}
 .live.off{color:var(--red)}.live.off i{background:var(--red);box-shadow:0 0 12px var(--red)}
 @keyframes bl{50%{opacity:.25}}
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
 .kp{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--ln);box-shadow:inset 0 1px 0 #ffffff14,0 10px 24px #000a,0 2px 0 #000;overflow:hidden}
 .kp:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#0000 40%,#ffffff10 50%,#0000 60%);transform:translateX(-100%);animation:sheen 6s infinite}
 @keyframes sheen{60%,100%{transform:translateX(100%)}}
-.kp img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 10px #000c);flex:none}
+.kp{cursor:pointer;transition:transform .15s}.kp:hover{transform:translateY(-3px);border-color:var(--acc)}.kp img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 8px 10px #000c);flex:none}
 .kp b{display:block;font:700 46px/1 Oswald;color:var(--txt);direction:ltr;text-align:start}
 .kp span{font:600 13px 'Readex Pro';color:var(--mut)}
 .kp.alert{border-color:var(--red);box-shadow:0 0 0 1px var(--red),0 0 30px #ff3b3055}
@@ -122,7 +122,7 @@ button{font-family:inherit;cursor:pointer}
 .ph small{display:block;font:600 12px 'Readex Pro';color:var(--mut)}
 .ph .cnt{margin-inline-start:auto;font:700 22px Oswald;color:var(--acc)}
 .list{flex:1;overflow:auto;padding:8px;scrollbar-width:thin}
-.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:12px;margin-bottom:6px;background:#ffffff06;border:1px solid #ffffff0a}
+.it[data-id]{cursor:pointer}.it[data-id]:hover{border-color:var(--acc)}.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border-radius:12px;margin-bottom:6px;background:#ffffff06;border:1px solid #ffffff0a}
 .it.new{border-color:var(--red);background:#ff3b3014;animation:np 1.4s 4}
 @keyframes np{50%{box-shadow:0 0 0 4px #ff3b3044}}
 .pl{font:700 16px Oswald;letter-spacing:.06em;padding:4px 8px;border-radius:8px;background:#000;border:1px solid var(--ln);color:var(--acc2);direction:ltr;white-space:nowrap}
@@ -154,9 +154,20 @@ html[dir=rtl] .ticker .tr span{animation-name:tickr}
 .alertbar{position:fixed;top:0;left:0;right:0;z-index:60;display:none;align-items:center;justify-content:center;gap:16px;height:64px;background:linear-gradient(90deg,#5a0000,#ff3b30,#5a0000);color:#fff;font:800 20px 'Readex Pro';box-shadow:0 10px 40px #ff3b3088;animation:ab .8s infinite}
 @keyframes ab{50%{filter:brightness(1.3)}}
 .alertbar button{min-height:44px;padding:0 18px;border-radius:10px;border:2px solid #fff;background:#0004;color:#fff;font:700 15px 'Readex Pro'}
+ #dl{position:fixed;inset:0;z-index:65;background:#000b;display:flex;align-items:center;justify-content:center;padding:24px}#dl[hidden]{display:none}
+.dlb{width:min(980px,96vw);max-height:90vh;display:flex;flex-direction:column;border-radius:20px;background:linear-gradient(180deg,var(--pn2),var(--pn));border:1px solid var(--acc);box-shadow:0 0 60px var(--glow),0 30px 80px #000}
+.dlh{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--ln)}.dlh h3{flex:1;font:800 24px 'Readex Pro';color:var(--acc2)}
+#dlc{overflow:auto;padding:14px 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:#0006;color:var(--txt);font:600 14px 'Readex Pro'}.tabs button.on{background:var(--acc);color:#000}
+.tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--ln);text-align:start;font-size:15px}.tbl th{color:var(--mut);font-size:13px;font-weight:600}.tbl tr[data-id]{cursor:pointer}.tbl tr[data-id]:hover td{background:#ffffff08}
+.kv{display:grid;grid-template-columns:160px 1fr;gap:10px 16px;font-size:17px;margin-bottom:16px}.kv b{color:var(--mut);font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.acts button{min-height:52px;padding:0 20px;border-radius:12px;border:2px solid var(--ln);background:#0008;color:var(--txt);font:700 16px 'Readex Pro'}.acts button.on{border-color:var(--acc);background:var(--acc);color:#000}
+#toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:99;padding:14px 22px;border-radius:12px;background:#000;border:1px solid var(--acc);font-weight:700;display:none}
+#prt{display:none}@media print{body>*:not(#prt){display:none!important}#prt{display:block!important;color:#000;background:#fff;font-family:'Readex Pro',sans-serif;padding:10mm}#prt table{width:100%;border-collapse:collapse}#prt td,#prt th{border:1px solid #999;padding:6px;font-size:12px;text-align:start}#prt h1{font:700 26px Oswald;letter-spacing:.1em}html,body{overflow:visible!important;background:#fff!important}}
 .leaflet-popup-content{font-family:'Readex Pro';direction:rtl}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.main{grid-template-columns:1fr}html,body{overflow:auto}#app{position:static;min-height:100vh}.pn{min-height:420px}}
 </style>
+<div id="dl" hidden><div class="dlb" role="dialog" aria-modal="true"><div class="dlh"><h3 id="dlt"></h3><button class="tb" id="dlx" data-t="close"></button></div><div id="dlc"></div></div></div><div id="toast"></div><div id="prt"></div>
 <div class="alertbar" id="abar"><span id="abt"></span><button id="abok" data-t="seen">تمام</button></div>
 <div id="app">
   <div class="top">
@@ -206,7 +217,17 @@ const TX={
  run:['شغال دلوقتي','RUNNING','جاری'],wait:['مستني','WAITING','انتظار'],done:['خلص النهارده','DONE TODAY','آج مکمل'],road:['أعطال طريق مفتوحة','ROAD BREAKDOWNS','راستے کی خرابیاں'],
  newRep:['🚨 بلاغ جديد من','🚨 New report from','🚨 نئی رپورٹ از'],seen:['تمام','OK','ٹھیک ہے'],any:['أي فني','Any technician','کوئی بھی ٹیکنیشن'],
  now:['دلوقتي','now','ابھی'],m:['د','m','منٹ'],h:['س','h','گھنٹے'],d:['ي','d','دن'],odo:['قراءات عداد النهارده','Odometer readings today','آج کی میٹر ریڈنگز'],need:['احتياج','Need','ضرورت'],
- gps:['📍 موقع','📍 Location','📍 مقام']};
+ gps:['📍 موقع','📍 Location','📍 مقام'],
+ k7:['فني شغال النهارده','Technicians today','آج کے ٹیکنیشن'],close:['إغلاق','Close','بند کریں'],all:['الكل','All','سب'],
+ st_new:['🆕 جديد','🆕 New','🆕 نیا'],st_seen:['👁 شفته','👁 Seen','👁 دیکھ لیا'],st_way:['🚚 في الطريق','🚚 On the way','🚚 راستے میں'],st_done:['✅ اتصلح','✅ Fixed','✅ ٹھیک ہو گیا'],
+ drivers:['السواقين المفعّلين','Active fighters','فعال ڈرائیورز'],reports:['البلاغات','Reports','رپورٹس'],oil:['تغيير الزيت','Oil change','تیل کی تبدیلی'],wreq:['طلبات الورشة','Workshop requests','ورکشاپ کی درخواستیں'],techs:['أداء الفنيين','Technicians performance','ٹیکنیشنز کی کارکردگی'],
+ lastSeen:['آخر ظهور','Last seen','آخری بار'],reps30:['بلاغات 40 يوم','Reports (40 days)','رپورٹس (40 دن)'],print:['🖨 طباعة التقرير','🖨 Print report','🖨 رپورٹ پرنٹ'],onMap:['📍 على الخريطة','📍 On map','📍 نقشے پر'],
+ kmLeft:['كم متبقي','km left','کلومیٹر باقی'],daysLeft:['يوم متبقي','days left','دن باقی'],due:['مستحق','Due','وقت ہو گیا'],soon:['قريب','Soon','قریب'],
+ runNow:['شغال دلوقتي','Running now','ابھی جاری'],doneToday:['خلص النهارده','Done today','آج مکمل'],minutes:['دقيقة شغل','work minutes','کام کے منٹ'],
+ part:['القطعة','Part','پرزہ'],note:['الملاحظة','Note','نوٹ'],driver:['السواق','Driver','ڈرائیور'],plate:['العربية','Truck','گاڑی'],time:['الوقت','Time','وقت'],status:['الحالة','Status','حالت'],
+ tech:['الفني','Technician','ٹیکنیشن'],job:['الشغلانة','Job','کام'],std:['الوقت القياسي','Standard time','معیاری وقت'],elapsed:['الوقت اللي فات','Elapsed','گزرا وقت'],tasks:['المهام','Tasks','کام'],
+ saved:['✅ اتحفظ واتبعت للسواق','✅ Saved and sent to driver','✅ محفوظ اور ڈرائیور کو بھیج دیا'],fail:['❌ ما اتحفظش، جرب تاني','❌ Not saved, try again','❌ محفوظ نہیں ہوا، دوبارہ کوشش کریں'],
+ rep:['تقرير','Report','رپورٹ'],from:['من','From','سے'],urg:['🔴 مستعجل','🔴 Urgent','🔴 فوری'],none:['مفيش بيانات','No data','کوئی ڈیٹا نہیں'],online:['🟢 أونلاين','🟢 Online','🟢 آن لائن'],offline:['⚪ مش ظاهر','⚪ Offline','⚪ آف لائن']};
 const LI={ar:0,en:1,ur:2};let LG=LS.g('cc_lang','ar');
 const t=k=>(TX[k]||[k,k,k])[LI[LG]];
 function applyLang(){document.documentElement.lang=LG;document.documentElement.dir=LG==='en'?'ltr':'rtl';
@@ -261,7 +282,7 @@ const KINDS=['sfr','sfl','sfdev','job','road','wreq','sfcfg','odo','driver-rec']
 let ITEMS=new Map(),LAST=null,BOOT=true,SEEN=new Set(JSON.parse(LS.g('cc_seen','[]')));
 async function pull(){const since=LAST||new Date(Date.now()-40*864e5).toISOString();
  const rows=await api('items?select=id,kind,data,deleted,updated_at&kind=in.('+KINDS.join(',')+')&updated_at=gt.'+encodeURIComponent(since)+'&order=updated_at.asc&limit=5000');
- const fresh=[];rows.forEach(r=>{if(r.deleted){ITEMS.delete(r.id);return}const o=Object.assign({},r.data||{},{id:r.id,kind:r.kind,_u:r.updated_at});if(r.kind==='sfr'&&!ITEMS.has(r.id))fresh.push(o);ITEMS.set(r.id,o);LAST=r.updated_at});
+ const fresh=[];rows.forEach(r=>{if(r.deleted){ITEMS.delete(r.id);return}const o=Object.assign({},r.data||{},{id:r.id,kind:r.kind,_u:r.updated_at,_raw:r.data||{}});if(r.kind==='sfr'&&!ITEMS.has(r.id))fresh.push(o);ITEMS.set(r.id,o);LAST=r.updated_at});
  if(!BOOT){const nw=fresh.filter(o=>(o.st||'new')==='new'&&!SEEN.has(o.id));if(nw.length)alarm(nw[nw.length-1])}BOOT=false;
  $('live').classList.remove('off');render()}
 const byK=k=>[...ITEMS.values()].filter(o=>o.kind===k);
@@ -278,23 +299,23 @@ function render(){if(!SES)return;
  const sfr=byK('sfr').sort((a,b)=>ts(b)-ts(a)),jobs=byK('job'),road=byK('road').filter(r=>r.st!=='done'&&r.st!=='closed'),wreq=byK('wreq').filter(r=>(r.st||'new')==='new'),devs=byK('sfdev'),cfg=ITEMS.get('sfcfg')||{};
  const newR=sfr.filter(o=>(o.st||'new')==='new'),run=jobs.filter(j=>j.st==='run'),wait=jobs.filter(j=>j.st==='open'),done=jobs.filter(j=>(j.st==='done'||j.st==='ok')&&ts(j)>=sod());
  const oil=Object.values((cfg.msg&&cfg.msg.oil)||{}),oilDue=oil.filter(x=>x.s==='due').length,oilSoon=oil.filter(x=>x.s==='soon').length;
- const K=[['fighters',devs.length,'k1',''],['note',newR.length+road.length,'k2',newR.length+road.length?'alert':''],['svc',run.length,'k3',''],['parts',wait.length,'k4',wait.length?'warn':''],['engine',oilDue+' / '+oilSoon,'k5',oilDue?'alert':oilSoon?'warn':''],['cart',wreq.length,'k6',wreq.length?'warn':'']];
- $('kpis').innerHTML=K.map(k=>`<div class="kp ${k[3]}"><img src="cmd/${k[0]}.png" alt=""><div><b>${esc(k[1])}</b><span>${t(k[2])}</span></div></div>`).join('');
+ const K=[['fighters',devs.length,'k1',''],['note',newR.length+road.length,'k2',newR.length+road.length?'alert':''],['svc',run.length,'k3',''],['parts',wait.length,'k4',wait.length?'warn':''],['engine',oilDue+' / '+oilSoon,'k5',oilDue?'alert':oilSoon?'warn':''],['cart',wreq.length,'k6',wreq.length?'warn':''],['tire',[...new Set(jobs.filter(j=>j.st==='run'||ts(j)>=sod()).map(j=>j.tech||j.user).filter(Boolean))].length,'k7','']];const KV=['drivers','reports','run','wait','oil','wreq','techs'];
+ $('kpis').innerHTML=K.map((k,i)=>`<div class="kp ${k[3]}" role="button" tabindex="0" data-v="${KV[i]}"><img src="cmd/${k[0]}.png" alt=""><div><b>${esc(k[1])}</b><span>${t(k[2])}</span></div></div>`).join('');
  /* fighters feed */
  $('fcnt').textContent=newR.length;
  const odoT=byK('odo').filter(o=>ts(o)>=sod()).length;
- $('flist').innerHTML=(sfr.length?sfr.slice(0,60).map(o=>{const isNew=(o.st||'new')==='new'&&!SEEN.has(o.id);const need=Array.isArray(o.pre)&&o.pre.length;return `<div class="it${isNew?' new':''}"><span class="pl">${esc(o.plate||'—')}</span><div><div class="t"><i class="pri" style="background:${PC[o.pri]||PC[3]}"></i>${esc(o.part||(need?t('need'):''))} ${o.txt?'· '+esc(o.txt).slice(0,90):''}</div><div class="m">${esc(o.name||'')}${o.loc?' · '+t('gps'):''}</div></div><span class="ago">${ago(ts(o))}</span></div>`}).join(''):`<div class="empty">✅ ${t('noRep')}</div>`)+`<div class="sec">${t('odo')}: ${odoT}</div>`;
+ $('flist').innerHTML=(sfr.length?sfr.slice(0,60).map(o=>{const isNew=(o.st||'new')==='new'&&!SEEN.has(o.id);const need=Array.isArray(o.pre)&&o.pre.length;return `<div class="it${isNew?' new':''}" data-id="${esc(o.id)}"><span class="pl">${esc(o.plate||'—')}</span><div><div class="t"><i class="pri" style="background:${PC[o.pri]||PC[3]}"></i>${esc(o.part||(need?t('need'):''))} ${o.txt?'· '+esc(o.txt).slice(0,90):''}</div><div class="m">${esc(o.name||'')}${o.loc?' · '+t('gps'):''}</div></div><span class="ago">${ago(ts(o))}</span></div>`}).join(''):`<div class="empty">✅ ${t('noRep')}</div>`)+`<div class="sec">${t('odo')}: ${odoT}</div>`;
  /* workshop */
  $('scnt').textContent=run.length;
- const jr=j=>{const el=Date.now()-(+j.t0||ts(j)),sd=(+j.std||0)*60000,p=sd?Math.min(100,el/sd*100):0;return `<div class="it"><span class="pl">${esc(j.plate||'—')}</span><div><div class="t">${esc(j.j||'')}</div><div class="m">${esc(j.tech||j.user||'')}</div>${sd?`<div class="bar"><i class="${el>sd?'over':''}" style="width:${p}%"></i></div>`:''}</div><span class="tm" data-t0="${+j.t0||ts(j)}">${fmt(el)}</span></div>`};
+ const jr=j=>{const el=Date.now()-(+j.t0||ts(j)),sd=(+j.std||0)*60000,p=sd?Math.min(100,el/sd*100):0;return `<div class="it" data-id="${esc(j.id)}"><span class="pl">${esc(j.plate||'—')}</span><div><div class="t">${esc(j.j||'')}</div><div class="m">${esc(j.tech||j.user||'')}</div>${sd?`<div class="bar"><i class="${el>sd?'over':''}" style="width:${p}%"></i></div>`:''}</div><span class="tm" data-t0="${+j.t0||ts(j)}">${fmt(el)}</span></div>`};
  $('slist').innerHTML=`<div class="sec">${t('run')} · ${run.length}</div>`+(run.length?run.map(jr).join(''):`<div class="empty">${t('noJob')}</div>`)
-  +(road.length?`<div class="sec">${t('road')} · ${road.length}</div>`+road.slice(0,10).map(r=>`<div class="it new"><span class="pl">${esc(r.plate||'—')}</span><div><div class="t">${esc(r.k||'')} ${esc(r.c||'')}</div><div class="m">${esc(r.user||'')}</div></div><span class="ago">${ago(ts(r))}</span></div>`).join(''):'')
-  +(wait.length?`<div class="sec">${t('wait')} · ${wait.length}</div>`+wait.slice(0,12).map(j=>`<div class="it"><span class="pl">${esc(j.plate||'—')}</span><div><div class="t">${esc(j.j||'')}</div><div class="m">${esc(j.tk||t('any'))}</div></div><span class="ago">${ago(ts(j))}</span></div>`).join(''):'')
-  +(done.length?`<div class="sec">${t('done')} · ${done.length}</div>`+done.slice(-12).reverse().map(j=>`<div class="it"><span class="pl">${esc(j.plate||'—')}</span><div><div class="t">${esc(j.j||'')}</div><div class="m">${esc(j.tech||j.user||'')}</div></div><span class="ago">✔</span></div>`).join(''):'');
+  +(road.length?`<div class="sec">${t('road')} · ${road.length}</div>`+road.slice(0,10).map(r=>`<div class="it new" data-id="${esc(r.id)}"><span class="pl">${esc(r.plate||'—')}</span><div><div class="t">${esc(r.k||'')} ${esc(r.c||'')}</div><div class="m">${esc(r.user||'')}</div></div><span class="ago">${ago(ts(r))}</span></div>`).join(''):'')
+  +(wait.length?`<div class="sec">${t('wait')} · ${wait.length}</div>`+wait.slice(0,12).map(j=>`<div class="it" data-id="${esc(j.id)}"><span class="pl">${esc(j.plate||'—')}</span><div><div class="t">${esc(j.j||'')}</div><div class="m">${esc(j.tk||t('any'))}</div></div><span class="ago">${ago(ts(j))}</span></div>`).join(''):'')
+  +(done.length?`<div class="sec">${t('done')} · ${done.length}</div>`+done.slice(-12).reverse().map(j=>`<div class="it" data-id="${esc(j.id)}"><span class="pl">${esc(j.plate||'—')}</span><div><div class="t">${esc(j.j||'')}</div><div class="m">${esc(j.tech||j.user||'')}</div></div><span class="ago">✔</span></div>`).join(''):'');
  /* ticker */
  const ev=[...sfr.slice(0,8).map(o=>'🚨 '+(o.plate||'')+' '+(o.part||'')+' — '+(o.name||'')),...run.slice(0,8).map(j=>'🔧 '+(j.plate||'')+' '+(j.j||'')+' — '+(j.tech||'')),...wreq.slice(0,5).map(r=>'🛒 '+(r.text||'').slice(0,40))];
  $('tick').textContent=ev.length?ev.join('   ◆   '):'COMMAND CENTER · AIR · SEA · LAND · ALL UNITS ONLINE';
- mapDraw(sfr,road)}
+ mapDraw(sfr,road);refreshView()}
 /* ---------- map ---------- */
 let MAP=null,TL=null,LAY=null;
 const TILES={ops:'dark_all',gold:'dark_all',steel:'dark_all',desert:'dark_nolabels'};
@@ -306,6 +327,51 @@ function mapDraw(sfr,road){if(!MAP)return;LAY.clearLayers();let n=0;const pts=[]
  sfr.filter(o=>o.loc).forEach(o=>add(+o.loc.lat,+o.loc.lng,(o.st||'new')==='new'?'r':'a',`<b>🚨 ${esc(o.plate||'')}</b><br>${esc(o.part||'')}<br>${esc(o.name||'')}`));
  road.forEach(r=>add(+r.lat,+r.lng,'r',`<b>🚧 ${esc(r.plate||'')}</b><br>${esc(r.k||'')}`));
  $('mcnt').textContent=n;if(pts.length&&!MAP._fit){MAP.fitBounds(pts,{padding:[40,40],maxZoom:12});MAP._fit=1}}
+
+/* ---------- interactivity ---------- */
+const DL=$('dl');const openDl=(title,html)=>{$('dlt').textContent=title;$('dlc').innerHTML=html;DL.hidden=false;blip()};
+const closeDl=()=>{DL.hidden=true;VIEW=null};$('dlx').onclick=closeDl;DL.onclick=e=>{if(e.target===DL)closeDl()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDl()});
+function toast(m){const e=$('toast');e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2500)}
+let VIEW=null,RF='all';
+const dtm=ms=>ms?new Date(ms).toLocaleString(LG==='en'?'en-GB':LG==='ur'?'ur-PK':'ar-EG',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+const stl=st=>t('st_'+(st||'new'))||st;
+const lastLoc=drv=>byK('sfl').filter(l=>l.drv===drv).sort((a,b)=>ts(b)-ts(a))[0];
+function view(v,arg){VIEW=[v,arg];const H={
+ drivers(){const D=byK('sfdev').map(d=>{const l=lastLoc(d.drv),n=byK('sfr').filter(r=>r.drv===d.drv).length;return{d,l,n}}).sort((a,b)=>(b.l?ts(b.l):0)-(a.l?ts(a.l):0));
+  return [t('drivers')+' · '+D.length,D.length?`<table class="tbl"><tr><th>${t('driver')}</th><th>${t('plate')}</th><th>${t('lastSeen')}</th><th>${t('reps30')}</th><th></th></tr>`+D.map(x=>`<tr data-drv="${esc(x.d.drv)}"><td><b>${esc(x.d.name||(ITEMS.get(x.d.drv)||{}).name||'')}</b></td><td><span class="pl">${esc(x.d.plate||(ITEMS.get(x.d.drv)||{}).plate||'—')}</span></td><td>${x.l?(Date.now()-ts(x.l)<15*60000?t('online'):ago(ts(x.l))):t('offline')}</td><td>${x.n}</td><td style="white-space:nowrap">${x.l?`<button class="tb" data-fly="${+x.l.lat},${+x.l.lng}">${t('onMap')}</button> `:''}<button class="tb" data-prt="${esc(x.d.drv)}">${t('print')}</button></td></tr>`).join('')+'</table>':`<div class="empty">${t('none')}</div>`]},
+ reports(){const all=byK('sfr').sort((a,b)=>ts(b)-ts(a)),f=RF==='all'?all:all.filter(r=>(r.st||'new')===RF);
+  return [t('reports')+' · '+all.length,`<div class="tabs">${['all','new','seen','way','done'].map(k=>`<button data-rf="${k}" class="${RF===k?'on':''}">${k==='all'?t('all'):stl(k)} (${k==='all'?all.length:all.filter(r=>(r.st||'new')===k).length})</button>`).join('')}</div>`+(f.length?`<table class="tbl"><tr><th>${t('plate')}</th><th>${t('part')}</th><th>${t('driver')}</th><th>${t('status')}</th><th>${t('time')}</th></tr>`+f.slice(0,300).map(r=>`<tr data-id="${esc(r.id)}"><td><span class="pl">${esc(r.plate||'—')}</span></td><td><i class="pri" style="background:${PC[r.pri]||PC[3]}"></i>${esc(r.part||'')} ${r.txt?'· '+esc(r.txt).slice(0,60):''}</td><td>${esc(r.name||'')}</td><td>${stl(r.st)}</td><td>${dtm(ts(r))}</td></tr>`).join('')+'</table>':`<div class="empty">${t('none')}</div>`)]},
+ jobs(which){const J=byK('job').filter(j=>which==='run'?j.st==='run':which==='wait'?j.st==='open':(j.st==='done'||j.st==='ok')&&ts(j)>=sod()).sort((a,b)=>ts(b)-ts(a));
+  return [(which==='run'?t('runNow'):which==='wait'?t('wait'):t('doneToday'))+' · '+J.length,J.length?`<table class="tbl"><tr><th>${t('plate')}</th><th>${t('job')}</th><th>${t('tech')}</th><th>${t('elapsed')}</th></tr>`+J.map(j=>`<tr data-id="${esc(j.id)}"><td><span class="pl">${esc(j.plate||'—')}</span></td><td>${esc(j.j||'')}</td><td>${esc(j.tech||j.tk||t('any'))}</td><td class="tm" ${j.st==='run'?`data-t0="${+j.t0||ts(j)}"`:''}>${j.st==='run'?fmt(Date.now()-(+j.t0||ts(j))):ago(ts(j))}</td></tr>`).join('')+'</table>':`<div class="empty">${t('none')}</div>`]},
+ run(){return H.jobs('run')},wait(){return H.jobs('wait')},
+ oil(){const o=((ITEMS.get('sfcfg')||{}).msg||{}).oil||{},L=Object.entries(o).filter(([,x])=>x.s==='due'||x.s==='soon').sort((a,b)=>(a[1].l||0)-(b[1].l||0));
+  return [t('oil')+' · '+L.length,L.length?`<table class="tbl"><tr><th>${t('plate')}</th><th>${t('status')}</th><th>${t('kmLeft')}</th><th>${t('daysLeft')}</th></tr>`+L.map(([p,x])=>`<tr><td><span class="pl">${esc(p)}</span></td><td style="color:${x.s==='due'?'var(--red)':'var(--amb)'};font-weight:700">${t(x.s)}</td><td>${x.l!=null?Math.round(x.l).toLocaleString('en'):'—'}</td><td>${x.d!=null?x.d:'—'}</td></tr>`).join('')+'</table>':`<div class="empty">✅ ${t('none')}</div>`]},
+ wreq(){const W=byK('wreq').filter(r=>(r.st||'new')==='new').sort((a,b)=>ts(b)-ts(a));
+  return [t('wreq')+' · '+W.length,W.length?`<table class="tbl"><tr><th>${t('plate')}</th><th>${t('note')}</th><th>${t('from')}</th><th>${t('time')}</th></tr>`+W.map(r=>`<tr><td><span class="pl">${esc(r.plate||'—')}</span></td><td>${r.urg?t('urg')+' ':''}${esc(r.text||r.ar||'')}</td><td>${esc(r.user||r.name||'')}</td><td>${dtm(ts(r))}</td></tr>`).join('')+'</table>':`<div class="empty">${t('none')}</div>`]},
+ techs(){const T={};byK('job').forEach(j=>{const n=j.tech||j.user;if(!n)return;const x=T[n]||(T[n]={run:0,done:0,min:0});if(j.st==='run')x.run++;if((j.st==='done'||j.st==='ok')&&ts(j)>=sod()){x.done++;x.min+=Math.round((+j.dur||((+j.t1||ts(j))-(+j.t0||ts(j))))/60000)||0}});const L=Object.entries(T).sort((a,b)=>b[1].done-a[1].done||b[1].run-a[1].run);
+  return [t('techs')+' · '+L.length,L.length?`<table class="tbl"><tr><th>${t('tech')}</th><th>${t('runNow')}</th><th>${t('doneToday')}</th><th>${t('minutes')}</th></tr>`+L.map(([n,x])=>`<tr><td><b>${esc(n)}</b></td><td style="color:var(--acc);font-weight:700">${x.run}</td><td>${x.done}</td><td>${x.min}</td></tr>`).join('')+'</table>':`<div class="empty">${t('none')}</div>`]},
+ item(id){const o=ITEMS.get(id);if(!o)return [t('none'),''];
+  if(o.kind==='sfr'){const st=o.st||'new';return ['🚨 '+(o.plate||'')+' · '+(o.part||''),`<div class="kv"><b>${t('driver')}</b><span>${esc(o.name||'')}</span><b>${t('plate')}</b><span class="pl" style="justify-self:start">${esc(o.plate||'—')}</span><b>${t('part')}</b><span><i class="pri" style="background:${PC[o.pri]||PC[3]}"></i>${esc(o.part||'')}</span><b>${t('note')}</b><span>${esc(o.txt||'—')}</span><b>${t('time')}</b><span>${dtm(ts(o))} (${ago(ts(o))})</span><b>${t('status')}</b><span>${stl(st)}</span></div><div class="acts">${['seen','way','done'].map(k=>`<button data-setst="${k}" data-rid="${esc(o.id)}" class="${st===k?'on':''}">${stl(k)}</button>`).join('')}${o.loc?`<button data-fly="${+o.loc.lat},${+o.loc.lng}">${t('onMap')}</button>`:''}<button data-prt="${esc(o.drv||'')}">${t('print')}</button></div>`]}
+  if(o.kind==='road')return ['🚧 '+(o.plate||''),`<div class="kv"><b>${t('plate')}</b><span>${esc(o.plate||'')}</span><b>${t('note')}</b><span>${esc((o.k||'')+' '+(o.c||''))}</span><b>${t('from')}</b><span>${esc(o.user||'')}</span><b>${t('time')}</b><span>${dtm(ts(o))}</span></div>${o.lat?`<div class="acts"><button data-fly="${+o.lat},${+o.lng}">${t('onMap')}</button></div>`:''}`];
+  if(o.kind==='job'){const el=Date.now()-(+o.t0||ts(o));return ['🔧 '+(o.plate||'')+' · '+(o.j||''),`<div class="kv"><b>${t('plate')}</b><span>${esc(o.plate||'')}</span><b>${t('job')}</b><span>${esc(o.j||'')}</span><b>${t('tech')}</b><span>${esc(o.tech||o.tk||t('any'))}</span><b>${t('status')}</b><span>${o.st==='run'?t('runNow'):o.st==='open'?t('wait'):t('doneToday')}</span><b>${t('std')}</b><span>${o.std?o.std+' '+t('m'):'—'}</span>${o.st==='run'?`<b>${t('elapsed')}</b><span class="tm" data-t0="${+o.t0||ts(o)}">${fmt(el)}</span>`:''}</div>${Array.isArray(o.tasks)&&o.tasks.length?`<div class="sec">${t('tasks')}</div><table class="tbl">${o.tasks.map(x=>`<tr><td>${esc(x.n||'')}</td><td>${x.s?x.s+' '+t('m'):''}</td></tr>`).join('')}</table>`:''}`]}
+  return [o.kind,'']}};
+ const r=(H[v]||H.item)(arg!==undefined?arg:v);openDl(r[0],r[1])}
+function refreshView(){if(VIEW&&!DL.hidden){const sc=$('dlc').scrollTop;view(VIEW[0],VIEW[1]);$('dlc').scrollTop=sc}}
+async function setSt(id,st){const o=ITEMS.get(id);if(!o)return;const data=Object.assign({},o._raw,{st,stTs:Date.now()});
+ try{const r=await fetch(SB+'/rest/v1/items?on_conflict=id',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+await tok(),'content-type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{id,kind:o.kind,data,deleted:false,updated_at:new Date().toISOString()}])});if(!r.ok)throw 0;
+  Object.assign(o,{st,stTs:data.stTs,_raw:data});SEEN.add(id);toast(t('saved'));render();view('item',id)}catch(e){toast(t('fail'))}}
+function fly(ll){const [a,b]=ll.split(',').map(Number);if(!MAP||!isFinite(a))return;closeDl();MAP.flyTo([a,b],15,{duration:1.2})}
+function printDrv(drv){const d=byK('sfdev').find(x=>x.drv===drv)||byK('sfr').find(x=>x.drv===drv)||{};const R=byK('sfr').filter(r=>r.drv===drv).sort((a,b)=>ts(a)-ts(b));
+ const dir=LG==='en'?'ltr':'rtl';$('prt').innerHTML=`<div dir="${dir}"><h1>COMMAND CENTER</h1><h2>${t('rep')}: ${esc(d.name||'')} · ${esc(d.plate||'')}</h2><p>${new Date().toLocaleDateString(LG==='en'?'en-GB':LG==='ur'?'ur-PK':'ar-EG')} · ${t('reports')}: ${R.length}</p><table><tr><th>#</th><th>${t('time')}</th><th>${t('part')}</th><th>${t('note')}</th><th>${t('status')}</th></tr>${R.map((r,i)=>`<tr><td>${i+1}</td><td>${dtm(ts(r))}</td><td>${esc(r.part||'')}</td><td>${esc(r.txt||'')}</td><td>${stl(r.st)}</td></tr>`).join('')||`<tr><td colspan="5">${t('none')}</td></tr>`}</table><p style="margin-top:20px">HIDAYA · Samir Hidaya</p></div>`;setTimeout(()=>window.print(),100)}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let el;
+ if(el=q('[data-setst]'))return setSt(el.dataset.rid,el.dataset.setst);
+ if(el=q('[data-fly]'))return fly(el.dataset.fly);
+ if(el=q('[data-prt]'))return printDrv(el.dataset.prt);
+ if(el=q('[data-rf]')){RF=el.dataset.rf;return view('reports')}
+ if(el=q('.kp[data-v]'))return view(el.dataset.v);
+ if(el=q('[data-id]'))return view('item',el.dataset.id);
+ if(el=q('tr[data-drv]')){RF='all';const D=el.dataset.drv;const r=byK('sfr').filter(x=>x.drv===D);if(r.length)return view('item',r.sort((a,b)=>ts(b)-ts(a))[0].id)}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.kp[data-v]')){e.preventDefault();view(e.target.dataset.v)}});
 /* ---------- app loop ---------- */
 let RUN=false;
 function tickClock(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('en-GB');$('dte').textContent=d.toLocaleDateString(LG==='en'?'en-GB':LG==='ur'?'ur-PK':'ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
