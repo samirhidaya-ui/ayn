@@ -226,7 +226,7 @@ rptHint:['كل التقارير بتتطبع باللغة اللي مختاره�
 sign:['التوقيع','Signature','دستخط'],prepared:['إعداد','Prepared by','تیار کردہ'],newRep:['🚨 بلاغ جديد من','🚨 New report from','🚨 نئی رپورٹ از'],
 prep:['جهّز قبل ما يوصلوا','Prepare before they arrive','پہنچنے سے پہلے تیار کریں'],oilKit:['زيت + فلتر زيت + فلتر ديزل','Oil + oil filter + diesel filter','تیل + آئل فلٹر + ڈیزل فلٹر'],
 parts_cat:['قطع غيار','Spare parts','اسپیئر پارٹس'],oils_cat:['زيوت','Oils','تیل'],bat_cat:['بطاريات','Batteries','بیٹریاں'],
-noData:['لسه مفيش بيانات هنا','No data here yet','ابھی یہاں کوئی ڈیٹا نہیں'],km_last:['آخر قراءة','Last reading','آخری ریڈنگ']};
+fa:['⚙️ الفايتنج اريا — كل الصلاحيات','⚙️ FIGHTING AREA — full control','⚙️ فائٹنگ ایریا — مکمل اختیار'],sfa:['⚙️ الورشة — كل الصلاحيات','⚙️ Workshop — full control','⚙️ ورکشاپ — مکمل اختیار'],noData:['لسه مفيش بيانات هنا','No data here yet','ابھی یہاں کوئی ڈیٹا نہیں'],km_last:['آخر قراءة','Last reading','آخری ریڈنگ']};
 const LI={ar:0,en:1,ur:2};let LG=LS.g('cc_lang','ar');
 const t=k=>(TX[k]||[k,k,k])[LI[LG]];
 const PARTN={engine:['محرك','Engine','انجن'],tyre:['كفرات','Tyres','ٹائر'],brake:['فرامل','Brakes','بریک'],elec:['كهرباء','Electrical','بجلی'],batt:['بطارية','Battery','بیٹری'],ac:['تكييف','A/C','اے سی'],gear:['جير','Gearbox','گیئر باکس'],oil:['تهريب زيت','Oil leak','تیل کا رساؤ'],heat:['حرارة','Overheating','زیادہ گرمی'],trl:['الملحق','Trailer','ٹریلر'],body:['صدمة / بودي','Body','باڈی'],oth:['حاجة تانية','Other','دیگر'],need:['نواقص','Shortages','کمی']};
@@ -350,7 +350,7 @@ function frontF(){const on=X.sfl.filter(l=>Date.now()-ts(l)<30*60000).length,nw=
  else if(TF==='drv')L=X.sfdev.map(d=>{const l=X.sfl.filter(x=>x.drv===d.drv).sort((a,b)=>ts(b)-ts(a))[0];const onl=l&&Date.now()-ts(l)<30*60000;return `<button class="row" ${l&&l.lat?`data-fly="${+l.lat},${+l.lng}"`:`data-plate="${esc(d.plate||'')}"`}><span class="pl">${esc(d.plate||'—')}</span><span class="m"><b>${esc(d.name||drvName(d))}</b><span>${onl?'🟢 '+t('online'):'⚪ '+t('offline')}${l?' · '+ago(ts(l)):''}</span></span><span class="chip c-seen">${l&&l.lat?t('onMap'):t('openFile')}</span></button>`});
  else if(TF==='odo'){const last={};byK('odo').forEach(o=>{const k=dg(o.plate);if(!last[k]||ts(o)>ts(last[k]))last[k]=o});L=Object.values(last).sort((a,b)=>ts(b)-ts(a)).map(o=>`<button class="row" data-plate="${esc(o.plate)}"><span class="pl">${esc(o.plate)}</span><span class="m"><b class="tm">${num(o.km)} ${t('km')}</b><span>${t('km_last')}</span></span><span class="ago">${ago(ts(o))}</span></button>`)}
  else if(TF==='oil')L=X.oil.map(o=>`<button class="row" data-plate="${esc(o.plate)}"><span class="pl">${esc(o.plate)}</span><span class="m"><b>${o.l!=null?num(o.l)+' '+t('km'):''}${o.d!=null?' · '+o.d+' '+t('day'):''}</b><span>${esc((vOf(o.plate)||{}).owner||'')}</span></span><span class="chip ${o.s==='due'?'c-new':'c-way'}">${t(o.s)}</span></button>`);
- $('fF').innerHTML=`<div class="fh"><img src="cmd/fighters.png" alt=""><div><b style="color:var(--a)">FIGHTERS</b><small>${t('fSub')}</small></div></div>
+ $('fF').innerHTML=`<div class="fh"><img src="cmd/fighters.png" alt=""><div style="flex:1"><b style="color:var(--a)">FIGHTERS</b><small>${t('fSub')}</small></div><button class="tb" data-app="index.html">${t('fa')}</button></div>
  <div class="stats">${[['drv',X.sfdev.length,'s_act','var(--tx)'],['drv',on,'s_on','var(--g)'],['rep',nw,'s_new',nw?'var(--r)':'var(--tx)'],['oil',od,'s_oil',od?'var(--r)':'var(--tx)']].map(s=>`<button class="st" data-tf="${s[0]}"><b style="color:${s[3]}">${s[1]}</b><span>${t(s[2])}</span></button>`).join('')}</div>
  <div class="tabs">${T.map(x=>`<button class="${TF===x[0]?'on':''}" data-tf="${x[0]}">${t('t_'+x[0])}<i>${x[1]}</i></button>`).join('')}</div>
  <div class="list ${TF==='inc'?'one':''}">${E(L)}</div>`}
@@ -363,8 +363,8 @@ function frontW(){const techs=techList();
  else if(TW==='park')L=X.parkL.map(p=>`<button class="row" data-plate="${esc(p.plate)}"><span class="pl">${esc(p.plate)}</span><span class="m"><b>${esc(parkL(p.st||''))}</b><span>${esc(p.note||'')}</span></span><span class="ago">${ago(ts(p))}</span></button>`);
  else if(TW==='road')L=X.road.map(r=>`<button class="row" ${r.lat?`data-fly="${+r.lat},${+r.lng}"`:`data-plate="${esc(r.plate)}"`}><span class="pl">${esc(r.plate||'—')}</span><span class="m"><b>${esc(r.k||'')} ${esc(r.c||'')}</b><span>${esc(r.user||r.drv||'')}${r.lat?' · 📍':''}</span></span><span class="ago">${ago(ts(r))}</span></button>`);
  else if(TW==='wreq')L=X.wreq.map(r=>`<button class="row" data-plate="${esc(r.plate||'')}"><span class="pl">${esc(r.plate||'—')}</span><span class="m"><b>${r.urg?'🔴 ':''}${esc(r.text||r.name||'')}</b><span>${esc(r.user||r.by||'')}</span></span><span class="ago">${ago(ts(r))}</span></button>`);
- else if(TW==='tech'){one=true;L=techs.map(x=>`<div class="row" style="cursor:default"><span class="m"><b>${esc(x.n)}</b><span>${t('s_run')}: ${x.run} · ${t('s_done')}: ${x.done}${x.cur?' · '+esc(x.cur):''}</span></span><span class="tm" style="color:${x.run?'var(--g)':'var(--mut)'}">${x.run?'●':'○'}</span></div>`)}
- $('fW').innerHTML=`<div class="fh"><img src="cmd/svc.png" alt=""><div><b style="color:var(--g)">SPECIAL FORCES</b><small>${t('wSub')}</small></div></div>
+ else if(TW==='tech'){one=true;L=[`<button class="row" data-app="radar.html"><span class="m"><b>${t('sfa')}</b><span>RADAR · SPECIAL FORCES</span></span></button>`].concat(techs.map(x=>`<div class="row" style="cursor:default"><span class="m"><b>${esc(x.n)}</b><span>${t('s_run')}: ${x.run} · ${t('s_done')}: ${x.done}${x.cur?' · '+esc(x.cur):''}</span></span><span class="tm" style="color:${x.run?'var(--g)':'var(--mut)'}">${x.run?'●':'○'}</span></div>`))}
+ $('fW').innerHTML=`<div class="fh"><img src="cmd/svc.png" alt=""><div style="flex:1"><b style="color:var(--g)">SPECIAL FORCES</b><small>${t('wSub')}</small></div><button class="tb" data-app="radar.html">${t('sfa')}</button></div>
  <div class="stats">${[['run',X.run.length,'s_run','var(--g)'],['wait',X.wait.length,'s_wait',X.wait.length?'var(--y)':'var(--tx)'],['done',X.done.length,'s_done','var(--tx)'],['park',X.ready.length,'s_ready','var(--b)']].map(s=>`<button class="st" data-tw="${s[0]}"><b style="color:${s[3]}">${s[1]}</b><span>${t(s[2])}</span></button>`).join('')}</div>
  <div class="tabs">${T.map(x=>`<button class="${TW===x[0]?'on':''}" data-tw="${x[0]}">${t('t_'+x[0])}<i>${x[1]}</i></button>`).join('')}</div>
  <div class="list ${one?'one':''}">${E(L)}</div>`}
@@ -379,12 +379,13 @@ function spine(){const low=X.low.length;
  $('fS').innerHTML=`<div class="sec" style="color:var(--a)">AI · ${t('brief')}</div><p class="brief">${esc(B)}</p>
  <div class="sec">${t('cmds')}</div><div class="cmds">${C.map(c=>`<button class="cmd" data-room="${c[0]}"><img src="cmd/${c[1]}.png" alt=""><span>${t('c_'+c[0])}<small>${c[2]}</small></span></button>`).join('')}</div>
  <div class="sec">${t('events')}</div><div class="ev">${ev.map(e=>`<button data-${e[3]}="${esc(e[4])}"><i style="background:${e[1]}"></i><span style="flex:1">${esc(e[2])}</span><span class="ago">${ago(e[0])}</span></button>`).join('')||`<span style="color:var(--mut)">${t('noData')}</span>`}</div>`}
-function render(){if(!SES||!RUN)return;frontF();frontW();spine();if(ROOM&&ROOM!=='map')room(ROOM,RARG,true)}
+function render(){if(!SES||!RUN)return;frontF();frontW();spine();if(ROOM&&ROOM!=='map'&&ROOM!=='app')room(ROOM,RARG,true)}
 
 /* ---------- rooms ---------- */
 let ROOM=null,RARG=null,MAP=null,LAY=null,FQ='',SCAT='all',SQ='';
 const rhead=(ic,title,extra)=>`<div class="rh"><img src="cmd/${ic}.png" alt=""><h2>${title}</h2>${extra||''}<button class="tb" data-x>${t('close')}</button></div>`;
 function room(k,arg,keepScroll){ROOM=k;RARG=arg;const R=$('room');const sc=keepScroll&&R.querySelector('.rb')?R.querySelector('.rb').scrollTop:0;R.classList.add('on');
+ if(k==='app'){R.innerHTML=rhead(arg==='radar.html'?'svc':'fighters',arg==='radar.html'?t('sfa'):t('fa'),`<button class="tb" data-reload>⟳</button>`)+`<div class="rb" style="overflow:hidden;border-radius:16px;background:#000"><iframe id="appfr" src="${arg}" title="app" style="width:100%;height:100%;border:0;display:block" allow="microphone; camera; geolocation; clipboard-write"></iframe></div>`;return}
  if(k==='map'){R.innerHTML=rhead('radar',t('c_map'))+'<div class="rb" style="overflow:hidden"><div id="mapbox"></div></div>';mapOpen(arg);return}
  let h='';
  if(k==='fleet'){const q=dg(FQ)||FQ.trim();const L=X.act.filter(v=>!q||dg(v.plate).includes(q)||String(v.owner||'').includes(FQ)||String(v.brand||'').toLowerCase().includes(FQ.toLowerCase())).sort((a,b)=>(a.vtype||'').localeCompare(b.vtype||'')||dg(a.plate)-dg(b.plate));
@@ -469,6 +470,8 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let el;
  if(el=q('[data-print]'))return printDoc(el.dataset.print,el.dataset.arg||(el.dataset.print==='file'&&ROOM==='file'?RARG:null));
  if(el=q('[data-fly]'))return room('map',el.dataset.fly);
  if(el=q('[data-room]'))return room(el.dataset.room);
+ if(el=q('[data-app]'))return room('app',el.dataset.app);
+ if(el=q('[data-reload]')){const f=$('appfr');if(f)f.src=f.src;return}
  if(el=q('[data-tf]')){TF=el.dataset.tf;return frontF()}
  if(el=q('[data-tw]')){TW=el.dataset.tw;return frontW()}
  if(el=q('[data-scat]')){SCAT=el.dataset.scat;return room('stock')}
