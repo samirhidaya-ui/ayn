@@ -298,8 +298,8 @@ function render(){if(!SES)return;
 /* ---------- map ---------- */
 let MAP=null,TL=null,LAY=null;
 const TILES={ops:'dark_all',gold:'dark_all',steel:'dark_all',desert:'dark_nolabels'};
-function tileTheme(){if(!MAP)return;const f={ops:'hue-rotate(70deg) saturate(1.6) brightness(1.15)',gold:'sepia(.6) saturate(1.6) brightness(1.1)',steel:'hue-rotate(190deg) saturate(1.4) brightness(1.1)',desert:'sepia(.9) brightness(1.05)'}[TH];document.querySelector('#map .leaflet-tile-pane').style.filter=f}
-function mapInit(){if(MAP||!window.L)return;MAP=L.map('map',{zoomControl:false,attributionControl:true}).setView([26.43,50.10],11);TL=L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(MAP);LAY=L.layerGroup().addTo(MAP);tileTheme()}
+function tileTheme(){if(!MAP)return;const f={ops:'grayscale(1) sepia(1) hue-rotate(70deg) saturate(2) brightness(.75) contrast(1.2)',gold:'grayscale(.6) sepia(.8) saturate(1.4) brightness(.75)',steel:'grayscale(1) sepia(1) hue-rotate(170deg) saturate(1.8) brightness(.75)',desert:'sepia(.6) brightness(.85)'}[TH];document.querySelector('#map .leaflet-tile-pane').style.filter=f}
+function mapInit(){if(MAP||!window.L)return;MAP=L.map('map',{zoomControl:false,attributionControl:true}).setView([26.43,50.10],11);TL=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Esri, Maxar'}).addTo(MAP);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,pane:'overlayPane',opacity:.8}).addTo(MAP);LAY=L.layerGroup().addTo(MAP);tileTheme()}
 function mapDraw(sfr,road){if(!MAP)return;LAY.clearLayers();let n=0;const pts=[];
  const add=(lat,lng,cls,html)=>{if(!isFinite(lat)||!isFinite(lng))return;n++;pts.push([lat,lng]);L.marker([lat,lng],{icon:L.divIcon({className:'',html:`<div class="pin ${cls}"></div>`,iconSize:[16,16]})}).bindPopup(html).addTo(LAY)};
  byK('sfl').forEach(o=>add(+o.lat,+o.lng,'g',`<b>${esc(o.name||o.drv||'')}</b><br>${esc(o.plate||'')}<br>${ago(ts(o))}`));
