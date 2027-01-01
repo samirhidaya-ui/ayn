@@ -566,6 +566,14 @@ function intro(done){
   function st(){if(started)return;started=true;if(BUF.intro&&c){end.ac=c;end.at=c.currentTime+.02;end.src=play('intro',1,end.at)}go()}
   Promise.all([fontReady,Promise.race([load('intro'),new Promise(function(r){setTimeout(r,1500)})]),c&&c.state!=='running'?Promise.race([c.resume(),new Promise(function(r){setTimeout(r,500)})]):null]).then(st,st)}}
 
+/* ═════════ INTROS — 10 logistics intros, each driver picks his own (fintro.html) ═════════ */
+function intro(done){var I=$('#intro');if(I)I.style.display='none';var old=document.getElementById('fif');if(old)old.remove();
+ var f=document.createElement('iframe');f.id='fif';f.src='fintro.html?l='+(S.lang||'en');f.setAttribute('allow','autoplay');f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#000';
+ var fin=false,rdy=false;function end(){if(fin)return;fin=true;removeEventListener('message',mh);f.style.transition='opacity .45s';f.style.opacity='0';setTimeout(function(){f.remove()},480);done&&done()}
+ function mh(e){if(e.source!==f.contentWindow)return;if(e.data==='fi-done')end();else if(e.data==='fi-ready')rdy=true}
+ addEventListener('message',mh);document.body.appendChild(f);setTimeout(function(){if(!rdy)end()},15000)}
+(function(){var hid=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now()}else if(hid&&Date.now()-hid>6e5&&!document.getElementById('fif')){hid=0;intro(function(){})}})})();
+
 /* ═════════ NETWORK ═════════ */
 function rpc(fn,args){if(DEMO)return demoRpc(fn,args);
  return fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(function(r){return r.text().then(function(tx){var j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
@@ -847,7 +855,7 @@ function demoRpc(fn,a){return new Promise(function(res,rej){setTimeout(function(
 
 /* ═════════ BOOT ═════════ */
 function boot(){setDir();if(DEMO){var d=document.createElement('div');d.className='demo';d.textContent='DEMO';document.body.appendChild(d);if(!S.pos)S.pos={lat:26.43,lng:50.10,acc:12}}
- var today=new Date().toDateString(),full=LS.g('intro')!==today;
+ var today=new Date().toDateString(),full=true;
  function after(){LS.s('intro',today);if(!S.lang){langScreen();return}if(S.tok){goHome();refresh();locate(true);flush().then(function(){if(cur==='home')renderHome()})}else actScreen()}
  if(S.tok&&S.lang)goHome();
  if(full)intro(after);else{$('#intro').style.display='none';after()}}
