@@ -101,7 +101,7 @@ button{font-family:inherit;cursor:pointer}
 .brand b{font:700 21px Oswald;letter-spacing:.16em;color:var(--tx)}.brand small{display:block;font:600 10.5px Rajdhani;letter-spacing:.42em;color:var(--mut)}
 .tb{min-height:42px;padding:0 13px;border-radius:12px;border:1px solid var(--ln);background:var(--glass2);color:var(--tx);font:600 13px 'Readex Pro';display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .tb:hover{border-color:var(--a)}
-.clk{font:700 26px Rajdhani;color:var(--a);direction:ltr;margin-inline-start:auto}
+.clk{font:700 26px Rajdhani;color:var(--a);direction:ltr}
 .dte{font-size:12px;color:var(--mut);margin-inline-end:auto}
 .live{display:flex;align-items:center;gap:6px;font:700 12px Rajdhani;letter-spacing:.2em;color:var(--g);direction:ltr}.live i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:bl 1.4s infinite}.live.off{color:var(--r)}.live.off i{background:var(--r)}
 @keyframes bl{50%{opacity:.3}}
@@ -141,7 +141,13 @@ button{font-family:inherit;cursor:pointer}
 /* rooms (full overlays) */
 #room{color:var(--tx);position:fixed;inset:14px;z-index:60;display:none;flex-direction:column;padding:16px 18px;gap:12px}
 #room.on{display:flex}
-.rh{display:flex;align-items:center;gap:12px}.rh img{width:54px;height:54px;object-fit:contain}.rh h2{flex:1;font-size:22px}
+.rh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ob{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:14px;background:var(--glass2);border:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.olb{min-width:44px;min-height:38px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--tx);font:700 13px 'Readex Pro'}.olb.on{background:var(--a);color:var(--on);border-color:var(--a)}
+.rf{display:flex;justify-content:flex-start;padding-top:4px}.bk{font-weight:800}
+.ct{display:flex;flex-wrap:wrap;gap:6px}.ct a{text-decoration:none}
+.gsr{display:flex;gap:6px;flex:1;max-width:520px;margin-inline:8px}.gsr .srch{flex:1;min-width:0;height:42px}
+.paper table{width:100%;border-collapse:collapse;margin-top:8px}.paper td,.paper th{border:1px solid #999;padding:6px;font-size:13px;text-align:start;vertical-align:top;color:#000}.paper th{background:#eee}.paper h1{font:700 22px Oswald;letter-spacing:.1em}.paper h2{font-size:16px;margin:10px 0 4px}.paper .ph{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;padding-bottom:6px}.paper .sig{margin-top:30px;display:flex;justify-content:space-between}.rh img{width:54px;height:54px;object-fit:contain}.rh h2{flex:1;font-size:22px}
 .rb{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
 #mapbox{width:100%;height:100%;border-radius:16px;overflow:hidden}
 .tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:start;font-size:14px;vertical-align:top}.tbl th{font-size:12.5px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--glass2)}
@@ -180,7 +186,7 @@ button{font-family:inherit;cursor:pointer}
 <div id="app">
  <div class="top gl">
   <div class="brand"><img src="cmd/eye.png" alt=""><div><b>COMMAND CENTER</b><small>AIR · SEA · LAND</small></div></div>
-  <div class="clk" id="clk">--:--:--</div><div class="dte" id="dte"></div>
+  <div class="gsr"><input id="gq" class="srch" data-ph="srchPh"><button class="tb" id="gqb" aria-label="search">🔎</button></div><div class="clk" id="clk">--:--:--</div><div class="dte" id="dte"></div>
   <div class="live" id="live"><i></i>LIVE</div>
   <button class="tb" id="bth"></button><button class="tb" id="bsnd"></button><button class="tb" id="blg"></button><button class="tb" id="bout" data-t="logout"></button>
  </div>
@@ -226,6 +232,9 @@ rptHint:['كل التقارير بتتطبع باللغة اللي مختاره�
 sign:['التوقيع','Signature','دستخط'],prepared:['إعداد','Prepared by','تیار کردہ'],newRep:['🚨 بلاغ جديد من','🚨 New report from','🚨 نئی رپورٹ از'],
 prep:['جهّز قبل ما يوصلوا','Prepare before they arrive','پہنچنے سے پہلے تیار کریں'],oilKit:['زيت + فلتر زيت + فلتر ديزل','Oil + oil filter + diesel filter','تیل + آئل فلٹر + ڈیزل فلٹر'],
 parts_cat:['قطع غيار','Spare parts','اسپیئر پارٹس'],oils_cat:['زيوت','Oils','تیل'],bat_cat:['بطاريات','Batteries','بیٹریاں'],
+outLang:['لغة التقرير','Report language','رپورٹ کی زبان'],preview:['معاينة','Preview','پیش نظارہ'],printPdf:['طباعة / PDF','Print / PDF','پرنٹ / PDF'],send:['إرسال','Send','بھیجیں'],making:['بجهّز الملف…','Preparing file…','فائل تیار ہو رہی ہے…'],pdfSaved:['اتحفظ PDF في التنزيلات','PDF saved to Downloads','PDF ڈاؤن لوڈز میں محفوظ'],
+phone:['الجوال','Phone','فون'],call:['اتصال','Call','کال'],wa:['واتساب','WhatsApp','واٹس ایپ'],sms:['رسالة','SMS','پیغام'],sendData:['ارسل بياناته','Send his details','تفصیلات بھیجیں'],noPhone:['مفيش رقم مسجّل','No phone saved','کوئی فون نہیں'],drvCard:['بيانات سواق','Driver details','ڈرائیور کی تفصیلات'],
+srch:['بحث','Search','تلاش'],srchPh:['ابحث: اسم سواق، رقم عربية، جوال، قطعة…','Search: driver, truck, phone, part…','تلاش: ڈرائیور، گاڑی، فون، پرزہ…'],opsSub:['غرفة العمليات — الموقف كله في مكان واحد','Operations room — the whole picture in one place','آپریشن روم — پوری صورتحال ایک جگہ'],
 fa:['⚙️ الفايتنج اريا — كل الصلاحيات','⚙️ FIGHTING AREA — full control','⚙️ فائٹنگ ایریا — مکمل اختیار'],sfa:['⚙️ الورشة — كل الصلاحيات','⚙️ Workshop — full control','⚙️ ورکشاپ — مکمل اختیار'],noData:['لسه مفيش بيانات هنا','No data here yet','ابھی یہاں کوئی ڈیٹا نہیں'],km_last:['آخر قراءة','Last reading','آخری ریڈنگ']};
 const LI={ar:0,en:1,ur:2};let LG=LS.g('cc_lang','ar');
 const t=k=>(TX[k]||[k,k,k])[LI[LG]];
@@ -376,39 +385,45 @@ function spine(){const low=X.low.length;
  :`الأسطول: ${X.heads.length} راس · ${X.trl.length} سطحة · ${X.oth.length} أخرى. الورشة: ${X.run.length} شغالين، ${X.wait.length} مستنية، ${X.done.length} خلصت النهارده. ${X.ready.length} جاهزة للتحرك. بلاغات السواقين المفتوحة: ${X.open.length}. زيت مستحق: ${X.oil.filter(o=>o.s==='due').length}. أصناف تحت الحد الأدنى في المستودع: ${low}.`;
  const C=[['map','radar',X.sfl.length+X.road.length],['fleet','fighters',X.act.length],['file','rep',''],['park','parts',X.parkL.length],['stock','cart',X.parts.length],['rpt','note','6']];
  const ev=[...X.sfr.slice(0,15).map(r=>[ts(r),'var(--r)',(r.plate||'')+' '+pn(r.part)+' — '+drvName(r),'rid',r.id]),...X.jobs.slice().sort((a,b)=>ts(b)-ts(a)).slice(0,15).map(j=>[+j.t1||ts(j),j.t1?'var(--g)':'var(--b)',(j.plate||'')+' '+(j.j||'')+' — '+(j.tech||j.tk||''),'plate',j.plate]),...X.road.map(r=>[ts(r),'var(--r)','🚧 '+(r.plate||'')+' '+(r.k||''),'plate',r.plate]),...X.wreq.map(w=>[ts(w),'var(--y)','🛒 '+(w.text||''),'plate',w.plate||''])].sort((a,b)=>b[0]-a[0]).slice(0,40);
- $('fS').innerHTML=`<div class="sec" style="color:var(--a)">AI · ${t('brief')}</div><p class="brief">${esc(B)}</p>
+ $('fS').innerHTML=`<div class="fh" style="gap:10px"><img src="cmd/eye.png" alt="" style="width:46px;height:46px"><div><b style="color:var(--a);font-size:19px">OPS ROOM</b><small>${t('opsSub')}</small></div></div><div class="sec" style="color:var(--a)">AI · ${t('brief')}</div><p class="brief">${esc(B)}</p>
  <div class="sec">${t('cmds')}</div><div class="cmds">${C.map(c=>`<button class="cmd" data-room="${c[0]}"><img src="cmd/${c[1]}.png" alt=""><span>${t('c_'+c[0])}<small>${c[2]}</small></span></button>`).join('')}</div>
  <div class="sec">${t('events')}</div><div class="ev">${ev.map(e=>`<button data-${e[3]}="${esc(e[4])}"><i style="background:${e[1]}"></i><span style="flex:1">${esc(e[2])}</span><span class="ago">${ago(e[0])}</span></button>`).join('')||`<span style="color:var(--mut)">${t('noData')}</span>`}</div>`}
 function render(){if(!SES||!RUN)return;frontF();frontW();spine();if(ROOM&&ROOM!=='map'&&ROOM!=='app')room(ROOM,RARG,true)}
 
 /* ---------- rooms ---------- */
 let ROOM=null,RARG=null,MAP=null,LAY=null,FQ='',SCAT='all',SQ='';
-const rhead=(ic,title,extra)=>`<div class="rh"><img src="cmd/${ic}.png" alt=""><h2>${title}</h2>${extra||''}<button class="tb" data-x>${t('close')}</button></div>`;
+const rhead=(ic,title,extra)=>`<div class="rh"><button class="tb bk" data-x>${LG==='en'?'←':'→'} ${t('close')}</button><img src="cmd/${ic}.png" alt=""><h2>${title}</h2>${extra||''}</div>${outBar(ROOM==='file'?(RARG?'file':null):ROOM==='preview'?RARG[0]:ROOM==='search'?null:OUTK[ROOM],ROOM==='preview'?RARG[1]:RARG)}`;
+const rfoot=()=>`<div class="rf"><button class="tb bk" data-x>${LG==='en'?'←':'→'} ${t('close')}</button></div>`;
+let STACK=[];function go(k,arg){if(ROOM)STACK.push([ROOM,RARG]);room(k,arg)}
+function back(){const p=STACK.pop();if(MAP){MAP.remove();MAP=null}if(p)room(p[0],p[1]);else closeRoom()}
 function room(k,arg,keepScroll){ROOM=k;RARG=arg;const R=$('room');const sc=keepScroll&&R.querySelector('.rb')?R.querySelector('.rb').scrollTop:0;R.classList.add('on');
- if(k==='app'){R.innerHTML=rhead(arg==='radar.html'?'svc':'fighters',arg==='radar.html'?t('sfa'):t('fa'),`<button class="tb" data-reload>⟳</button>`)+`<div class="rb" style="overflow:hidden;border-radius:16px;background:#000"><iframe id="appfr" src="${arg}" title="app" style="width:100%;height:100%;border:0;display:block" allow="microphone; camera; geolocation; clipboard-write"></iframe></div>`;return}
- if(k==='map'){R.innerHTML=rhead('radar',t('c_map'))+'<div class="rb" style="overflow:hidden"><div id="mapbox"></div></div>';mapOpen(arg);return}
+ if(k==='app'){R.innerHTML=rhead(arg==='radar.html'?'svc':'fighters',arg==='radar.html'?t('sfa'):t('fa'),`<button class="tb" data-reload>⟳</button>`)+`<div class="rb" style="overflow:hidden;border-radius:16px;background:#000"><iframe id="appfr" src="${arg}" title="app" style="width:100%;height:100%;border:0;display:block" allow="microphone; camera; geolocation; clipboard-write"></iframe></div>`+rfoot();return}
+ if(k==='map'){R.innerHTML=rhead('radar',t('c_map'))+'<div class="rb" style="overflow:hidden"><div id="mapbox"></div></div>'+rfoot();mapOpen(arg);return}
  let h='';
  if(k==='fleet'){const q=dg(FQ)||FQ.trim();const L=X.act.filter(v=>!q||dg(v.plate).includes(q)||String(v.owner||'').includes(FQ)||String(v.brand||'').toLowerCase().includes(FQ.toLowerCase())).sort((a,b)=>(a.vtype||'').localeCompare(b.vtype||'')||dg(a.plate)-dg(b.plate));
   h=rhead('fighters',t('c_fleet'),`<input class="srch" id="fq" data-ph="search" placeholder="${t('search')}" value="${esc(FQ)}">`)+`<div class="big" style="margin-bottom:10px"><div><b>${X.heads.length}</b><span>${t('heads')}</span></div><div><b>${X.trl.length}</b><span>${t('trailers')}</span></div><div><b>${X.oth.length}</b><span>${t('others')}</span></div><div><b>${X.act.length}</b><span>${t('total')}</span></div><div><b>${X.veh.length-X.act.length}</b><span>${t('gone')}</span></div></div>
   <div class="rb"><table class="tbl"><tr><th>#</th><th>${t('plate')}</th><th>${t('type')}</th><th>${t('brand')}</th><th>${t('model')}</th><th>${t('year')}</th><th>${t('driver')}</th><th>${t('att')}</th></tr>${L.map((v,i)=>`<tr data-plate="${esc(v.plate)}"><td>${i+1}</td><td><span class="pl">${esc(v.plate)}</span></td><td>${esc(v.vtype||'')}</td><td>${esc(v.brand||'')}</td><td>${esc(v.model||'')}</td><td>${esc(v.year||'')}</td><td>${esc((X.drvRec[v.driverId]||{}).name||v.owner||'')}</td><td>${esc(v.att||'')}</td></tr>`).join('')}</table></div>`}
  else if(k==='file'){h=fileHTML(arg)}
  else if(k==='park'){const G={};X.parkL.forEach(p=>{(G[p.st||'']=G[p.st||'']||[]).push(p)});
-  h=rhead('parts',t('c_park'),`<button class="tb" data-print="park">${t('print')}</button>`)+`<div class="big" style="margin-bottom:10px">${Object.keys(PARK).filter(s=>G[s]).map(s=>`<div><b>${G[s].length}</b><span>${parkL(s)}</span></div>`).join('')||`<div><b>0</b><span>${t('none')}</span></div>`}</div>
+  h=rhead('parts',t('c_park'),``)+`<div class="big" style="margin-bottom:10px">${Object.keys(PARK).filter(s=>G[s]).map(s=>`<div><b>${G[s].length}</b><span>${parkL(s)}</span></div>`).join('')||`<div><b>0</b><span>${t('none')}</span></div>`}</div>
   <div class="rb"><table class="tbl"><tr><th>${t('plate')}</th><th>${t('status')}</th><th>${t('note')}</th><th>${t('time')}</th></tr>${X.parkL.map(p=>`<tr data-plate="${esc(p.plate)}"><td><span class="pl">${esc(p.plate)}</span></td><td>${esc(parkL(p.st||''))}</td><td>${esc(p.note||'')}</td><td>${dtfmt(ts(p))}</td></tr>`).join('')}</table></div>`}
  else if(k==='stock'){const cats=['all',...new Set(X.parts.map(p=>p.pcat).filter(Boolean))];const q=SQ.trim().toLowerCase();
   const L=X.parts.filter(p=>(SCAT==='all'||(SCAT==='low'?(+p.min>0&&p.bal<=+p.min):p.pcat===SCAT))&&(!q||String(p.name||'').toLowerCase().includes(q)||String(p.code||'').toLowerCase().includes(q))).sort((a,b)=>String(a.name).localeCompare(String(b.name),'ar'));
   const val=X.parts.reduce((s,p)=>s+Math.max(0,p.bal)*(+p.price||0),0);
-  h=rhead('cart',t('c_stock'),`<input class="srch" id="sq" placeholder="${t('search')}" value="${esc(SQ)}"><button class="tb" data-print="stock">${t('print')}</button>`)+`<div class="big" style="margin-bottom:10px"><div><b>${X.parts.length}</b><span>${t('items')}</span></div><div><b>${num(val)}</b><span>${t('stockVal')} (SAR)</span></div><div><b style="color:${X.low.length?'var(--r)':'inherit'}">${X.low.length}</b><span>${t('low')}</span></div></div>
+  h=rhead('cart',t('c_stock'),`<input class="srch" id="sq" placeholder="${t('search')}" value="${esc(SQ)}">`)+`<div class="big" style="margin-bottom:10px"><div><b>${X.parts.length}</b><span>${t('items')}</span></div><div><b>${num(val)}</b><span>${t('stockVal')} (SAR)</span></div><div><b style="color:${X.low.length?'var(--r)':'inherit'}">${X.low.length}</b><span>${t('low')}</span></div></div>
   <div class="tabs" style="margin-bottom:8px">${[...cats,'low'].map(c=>`<button class="${SCAT===c?'on':''}" data-scat="${esc(c)}">${c==='all'?t('cat_all'):c==='low'?t('low'):esc(c)}</button>`).join('')}</div>
   <div class="rb"><table class="tbl"><tr><th>${t('part')}</th><th>${t('type')}</th><th>${t('bal')}</th><th>${t('unit')}</th><th>${t('price')}</th><th>${t('value')}</th></tr>${L.map(p=>{const lw=+p.min>0&&p.bal<=+p.min;return `<tr><td>${esc(p.name)}${p.code?' <small style="color:var(--mut)">'+esc(p.code)+'</small>':''}</td><td>${esc(p.pcat||'')}</td><td style="font:700 16px Rajdhani;color:${lw?'var(--r)':'inherit'}">${num(p.bal)}</td><td>${esc(p.unit||'')}</td><td>${num(p.price)}</td><td>${num(Math.max(0,p.bal)*(+p.price||0))}</td></tr>`}).join('')}</table></div>`}
  else if(k==='rpt'){const R2=[['fleet','fighters','r_fleet'],['stock','cart','r_stock'],['park','parts','r_park'],['ws','svc','r_ws'],['rep','note','r_rep'],['file','rep','r_file']];
-  h=rhead('note',t('c_rpt'))+`<p style="color:var(--mut);margin-bottom:10px">${t('rptHint')}</p><div class="rb"><div class="cmds" style="grid-template-columns:repeat(3,minmax(0,1fr))">${R2.map(r=>`<button class="cmd" style="min-height:90px;font-size:16px" data-print="${r[0]}"><img src="cmd/${r[1]}.png" alt="" style="width:56px;height:56px">${t(r[2])}</button>`).join('')}</div></div>`}
+  h=rhead('note',t('c_rpt'))+`<p style="color:var(--mut);margin-bottom:10px">${t('rptHint')}</p><div class="rb"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">${R2.map(r=>`<div class="cmd" style="flex-direction:column;align-items:stretch;gap:10px;padding:14px"><div style="display:flex;align-items:center;gap:10px;font-size:17px"><img src="cmd/${r[1]}.png" alt="" style="width:52px;height:52px">${t(r[2])}</div>${r[0]==='file'?`<button class="tb" data-room="file">📁 ${t('pickPlate')}</button>`:outBar(r[0],'')}</div>`).join('')}</div></div>`}
+ else if(k==='preview'){const d=inLang(OL,()=>docBuild(arg[0],arg[1]));h=rhead('note',t('preview'))+`<div class="rb" style="background:#8a8a8a;border-radius:14px;padding:20px"><div class="paper" style="max-width:820px;margin:0 auto;background:#fff;color:#000;padding:28px;box-shadow:0 10px 40px #0006">${d?d.html:t('none')}</div></div>`}
+ else if(k==='search'){h=searchHTML(arg||'')}
  else if(k==='rep'){h=repHTML(arg)}
- R.innerHTML=h;const rb=R.querySelector('.rb');if(rb&&sc)rb.scrollTop=sc;
+ R.innerHTML=h+rfoot();const rb=R.querySelector('.rb');if(rb&&sc)rb.scrollTop=sc;
  const f=$('fq');if(f){f.oninput=()=>{FQ=f.value;const p=f.selectionStart;room('fleet',null);const g=$('fq');g.focus();g.setSelectionRange(p,p)}}
  const s=$('sq');if(s){s.oninput=()=>{SQ=s.value;const p=s.selectionStart;room('stock',null);const g=$('sq');g.focus();g.setSelectionRange(p,p)}}
- const pq=$('pq');if(pq){pq.onkeydown=e=>{if(e.key==='Enter'&&pq.value.trim())room('file',pq.value.trim())}}}
-function closeRoom(){ROOM=null;RARG=null;$('room').classList.remove('on');$('room').innerHTML='';if(MAP){MAP.remove();MAP=null}}
+ const s2=$('sq2');if(s2){s2.oninput=()=>{const v=s2.value,p=s2.selectionStart;RARG=v;room('search',v);const g=$('sq2');g.focus();g.setSelectionRange(p,p)}}
+ const pq=$('pq');if(pq){pq.onkeydown=e=>{if(e.key==='Enter'&&pq.value.trim())go('file',pq.value.trim())}}}
+function closeRoom(){STACK=[];ROOM=null;RARG=null;$('room').classList.remove('on');$('room').innerHTML='';if(MAP){MAP.remove();MAP=null}}
 /* history of one truck */
 function history(plate){const k=dg(plate);if(!k)return [];const same=o=>dg(o.plate)===k;const H=[];const partN={};X.parts.forEach(p=>partN[p.id]=p);
  X.jobs.filter(same).forEach(j=>H.push({ts:+j.t1||ts(j),k:'h_job',c:'var(--g)',t:(j.j||''),s:(j.tech||j.tk||'')+(j.t1?' · '+fmt(j.t1-(+j.t0||j.t1)):j.st==='run'?' · '+t('s_run'):' · '+t('s_wait'))}));
@@ -425,13 +440,26 @@ function history(plate){const k=dg(plate);if(!k)return [];const same=o=>dg(o.pla
  return H.sort((a,b)=>b.ts-a.ts)}
 function fileHTML(plate){if(!plate)return rhead('rep',t('c_file'))+`<div class="rb"><p style="margin:10px 0;color:var(--mut)">${t('pickPlate')}</p><input class="srch" id="pq" placeholder="${t('search')}" autofocus style="width:100%;font-size:18px"><div class="list" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))">${X.act.slice().sort((a,b)=>dg(a.plate)-dg(b.plate)).map(v=>`<button class="row" data-plate="${esc(v.plate)}"><span class="pl">${esc(v.plate)}</span><span class="m"><b>${esc(v.vtype||'')}</b><span>${esc(v.brand||'')} ${esc(v.model||'')}</span></span></button>`).join('')}</div></div>`;
  const v=vOf(plate)||{plate},H=history(plate),cost=H.reduce((s,e)=>s+(e.cost||0),0),drv=(X.drvRec[v.driverId]||{}).name||v.owner||'';
- return rhead('rep',`${t('c_file')} · <span class="pl" style="font-size:20px">${esc(v.plate||plate)}</span>`,`<button class="tb" data-print="file" data-arg="${esc(plate)}">${t('print')}</button>`)+`<div class="rb"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px">
+ return rhead('rep',`${t('c_file')} · <span class="pl" style="font-size:20px">${esc(v.plate||plate)}</span>`,``)+`<div class="rb"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px">
  <div><div class="kv"><span>${t('type')}</span><span>${esc(v.vtype||'—')}</span><span>${t('brand')}</span><span>${esc(v.brand||'—')} ${esc(v.model||'')}</span><span>${t('year')}</span><span>${esc(v.year||'—')}</span><span>${t('driver')}</span><span>${esc(drv||'—')}</span><span>${t('att')}</span><span>${esc(v.att||'—')}</span></div>
  <div class="big" style="margin-top:14px"><div><b>${H.length}</b><span>${t('events_n')}</span></div><div><b>${num(cost)}</b><span>${t('cost')} (SAR)</span></div></div></div>
  <div><div class="sec" style="margin-bottom:8px">${t('hist')}</div><div class="tline">${H.map(e=>`<div class="tl" style="--tc:${e.c}"><b>${t(e.k)}${e.t?' — '+esc(e.t):''}</b><small>${dtfmt(e.ts)}${e.s?' · '+esc(e.s):''}</small></div>`).join('')||`<div style="color:var(--mut)">${t('noData')}</div>`}</div></div></div></div>`}
+const intl=p=>{let d=dg(p);if(!d)return '';if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('05'))d='966'+d.slice(1);else if(d.length===9&&d.startsWith('5'))d='966'+d;return d};
+function contact(phone,drvId,plate){const n=intl(phone);return `<span class="ct">${n?`<a class="tb" href="tel:+${n}">📞 ${t('call')}</a><a class="tb" href="https://wa.me/${n}" target="_blank" rel="noopener">💬 ${t('wa')}</a><a class="tb" href="sms:+${n}">✉️ ${t('sms')}</a>`:`<span style="color:var(--mut);font-size:12.5px">${t('noPhone')}</span>`}${drvId?`<button class="tb" data-out="sd" data-k="drv" data-a="${esc(drvId)}">📤 ${t('sendData')}</button><button class="tb" data-out="pv" data-k="drv" data-a="${esc(drvId)}">👁 ${t('preview')}</button>`:''}${plate?`<button class="tb" data-plate="${esc(plate)}">📁 ${t('openFile')}</button>`:''}</span>`}
+function searchHTML(q){const Q=q.trim().toLowerCase(),D=dg(q);const has=(...a)=>a.some(x=>x&&String(x).toLowerCase().includes(Q));const dm=x=>D.length>=2&&dg(x).includes(D);
+ const drv=Q?Object.values(X.drvRec).filter(d=>has(d.name,d.nameEn)||dm(d.plate)||(D.length>=4&&dm(d.phone))).slice(0,60):[];
+ const veh=Q?X.act.filter(v=>dm(v.plate)||has(v.owner,v.brand,v.model,v.att)).slice(0,60):[];
+ const prt=Q?X.parts.filter(p=>has(p.name,p.code)).slice(0,40):[];
+ const rep=Q?X.sfr.filter(r=>dm(r.plate)||has(r.name,r.txt)).slice(0,40):[];
+ const sec=(ttl,n,body)=>n?`<div class="sec" style="margin:14px 0 8px">${ttl} · ${n}</div>${body}`:'';
+ return rhead('rep',t('srch'),`<input class="srch" id="sq2" placeholder="${t('srchPh')}" value="${esc(q)}" style="flex:1;max-width:560px">`)+`<div class="rb">${!Q?`<p style="color:var(--mut)">${t('srchPh')}</p>`:(drv.length+veh.length+prt.length+rep.length)?'':`<p style="color:var(--mut)">${t('none')}</p>`}
+ ${sec(t('t_drv'),drv.length,drv.map(d=>`<div class="row" style="cursor:default;flex-wrap:wrap"><span class="pl">${esc(d.plate||'—')}</span><span class="m"><b>${esc(d.name||'')}${d.nameEn&&d.nameEn!==d.name?' · '+esc(d.nameEn):''}</b><span dir="ltr" style="text-align:start">${esc(d.phone||'')}</span></span>${contact(d.phone,d.id,d.plate)}</div>`).join(''))}
+ ${sec(t('c_fleet'),veh.length,veh.map(v=>{const d=X.drvRec[v.driverId]||Object.values(X.drvRec).find(x=>dg(x.plate)===dg(v.plate))||{};return `<div class="row" style="cursor:default;flex-wrap:wrap"><span class="pl">${esc(v.plate)}</span><span class="m"><b>${esc(v.vtype||'')} · ${esc(v.brand||'')} ${esc(v.model||'')}</b><span>${esc(d.name||v.owner||'')}</span></span>${contact(d.phone,d.id,v.plate)}</div>`}).join(''))}
+ ${sec(t('h_rep'),rep.length,rep.map(repRow).join(''))}
+ ${sec(t('c_stock'),prt.length,prt.map(p=>`<button class="row" data-scq="${esc(p.name)}"><span class="m"><b>${esc(p.name)}</b><span>${esc(p.pcat||'')}</span></span><b class="tm">${num(p.bal)}</b><span class="ago">${esc(p.unit||'')}</span></button>`).join(''))}</div>`}
 function repHTML(id){const r=ITEMS.get(id);if(!r)return rhead('note',t('none'));const st=r.st||'new';
  return rhead('note',`🚨 <span class="pl" style="font-size:20px">${esc(r.plate||'')}</span> ${esc(pn(r.part))}`)+`<div class="rb"><div class="kv" style="max-width:720px"><span>${t('driver')}</span><span>${esc(drvName(r))}</span><span>${t('note')}</span><span>${esc(r.txt||(Array.isArray(r.pre)?r.pre.map(p=>typeof p==='string'?p:(p&&(p.n||p.name))||'').join('، '):'')||'—')}</span><span>${t('time')}</span><span>${dtfmt(ts(r))} (${ago(ts(r))})</span><span>${t('status')}</span><span>${chip(st)}</span></div>
- <p style="margin:16px 0 8px;color:var(--mut)">${t('chg')}</p><div class="acts">${['seen','way','done'].map(s=>`<button class="ab ${st===s?'on':''}" data-setst="${s}" data-id="${esc(r.id)}">${t('st_'+s)}</button>`).join('')}${r.loc?`<button class="ab" data-fly="${+r.loc.lat},${+r.loc.lng}">${t('onMap')}</button>`:''}<button class="ab" data-plate="${esc(r.plate||'')}">${t('openFile')}</button></div></div>`}
+ <p style="margin:16px 0 8px;color:var(--mut)">${t('chg')}</p><div class="acts">${['seen','way','done'].map(s=>`<button class="ab ${st===s?'on':''}" data-setst="${s}" data-id="${esc(r.id)}">${t('st_'+s)}</button>`).join('')}${r.loc?`<button class="ab" data-fly="${+r.loc.lat},${+r.loc.lng}">${t('onMap')}</button>`:''}<button class="ab" data-plate="${esc(r.plate||'')}">${t('openFile')}</button></div><p style="margin:16px 0 8px;color:var(--mut)">${t('driver')}</p>${contact((X.drvRec[r.drv]||{}).phone,X.drvRec[r.drv]?r.drv:'',r.plate)}</div>`}
 async function setSt(id,st){try{const rows=await api('items?select=data&id=eq.'+encodeURIComponent(id));const data=Object.assign({},(rows[0]||{}).data||{},{st,stTs:Date.now()});
  const r=await fetch(SB+'/rest/v1/items?on_conflict=id',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+await tok(),'content-type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify([{id,kind:'sfr',data,deleted:false,updated_at:new Date().toISOString()}])});if(!r.ok)throw 0;
  const o=ITEMS.get(id);if(o){o.st=st}SEEN.add(id);toast(t('saved'));idx();render();room('rep',id)}catch(e){toast(t('fail'))}}
@@ -446,21 +474,40 @@ function mapOpen(fly){if(!window.L){$('mapbox').innerHTML=`<p style="padding:20p
  X.road.forEach(r=>add(+r.lat,+r.lng,'r',`<b>🚧 ${esc(r.plate||'')}</b><br>${esc(r.k||'')} ${esc(r.c||'')}`));
  setTimeout(()=>{MAP.invalidateSize();if(fly){const[a,b]=fly.split(',').map(Number);MAP.setView([a,b],15)}else if(pts.length)MAP.fitBounds(pts,{padding:[50,50],maxZoom:13})},200)}
 /* printing */
-function printDoc(kind,arg){const dir=LG==='en'?'ltr':'rtl',today=new Date().toLocaleString(LG==='en'?'en-GB':LG==='ur'?'ur-PK':'ar-EG');let title='',body='';
+function docBuild(kind,arg){const dir=LG==='en'?'ltr':'rtl',today=new Date().toLocaleString(LG==='en'?'en-GB':LG==='ur'?'ur-PK':'ar-EG');let title='',body='';
  const tbl=(hd,rows)=>`<table><tr>${hd.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${hd.length}">${t('none')}</td></tr>`}</table>`;
  if(kind==='fleet'){title=t('r_fleet');body=`<p>${t('heads')}: <b>${X.heads.length}</b> · ${t('trailers')}: <b>${X.trl.length}</b> · ${t('others')}: <b>${X.oth.length}</b> · ${t('total')}: <b>${X.act.length}</b></p>`+tbl(['#',t('plate'),t('type'),t('brand'),t('model'),t('year'),t('driver'),t('att')],X.act.slice().sort((a,b)=>(a.vtype||'').localeCompare(b.vtype||'')||dg(a.plate)-dg(b.plate)).map((v,i)=>[i+1,esc(v.plate),esc(v.vtype||''),esc(v.brand||''),esc(v.model||''),esc(v.year||''),esc((X.drvRec[v.driverId]||{}).name||v.owner||''),esc(v.att||'')]))}
  if(kind==='stock'){title=t('r_stock');body=tbl([t('part'),t('type'),t('bal'),t('unit'),t('price'),t('value')],X.parts.slice().sort((a,b)=>String(a.pcat).localeCompare(String(b.pcat))||String(a.name).localeCompare(String(b.name),'ar')).map(p=>[esc(p.name)+(+p.min>0&&p.bal<=+p.min?' ⚠':''),esc(p.pcat||''),num(p.bal),esc(p.unit||''),num(p.price),num(Math.max(0,p.bal)*(+p.price||0))]))+`<p style="margin-top:6px">${t('stockVal')}: <b>${num(X.parts.reduce((s,p)=>s+Math.max(0,p.bal)*(+p.price||0),0))} SAR</b></p>`}
  if(kind==='park'){title=t('r_park');body=tbl([t('plate'),t('status'),t('note'),t('time')],X.parkL.map(p=>[esc(p.plate),esc(parkL(p.st||'')),esc(p.note||''),dtfmt(ts(p))]))}
  if(kind==='ws'){title=t('r_ws');body=`<h2>${t('t_run')}</h2>`+tbl([t('plate'),t('job'),t('tech'),t('time')],X.run.map(j=>[esc(j.plate),esc(j.j||''),esc(j.tech||''),fmt(Date.now()-(+j.t0||ts(j)))]))+`<h2>${t('t_done')}</h2>`+tbl([t('plate'),t('job'),t('tech'),t('time')],X.done.map(j=>[esc(j.plate),esc(j.j||''),esc(j.tech||''),fmt(j.t1-(+j.t0||j.t1))]))+`<h2>${t('t_wait')}</h2>`+tbl([t('plate'),t('job'),t('tech'),t('time')],X.wait.map(j=>[esc(j.plate),esc(j.j||''),esc(j.tk||t('any')),dtfmt(ts(j))]))}
  if(kind==='rep'){title=t('r_rep');body=tbl([t('time'),t('plate'),t('driver'),t('part'),t('note'),t('status')],X.sfr.filter(r=>ts(r)>Date.now()-30*864e5).map(r=>[dtfmt(ts(r)),esc(r.plate||''),esc(drvName(r)),esc(pn(r.part)),esc(r.txt||''),t('st_'+(r.st||'new'))]))}
- if(kind==='file'){if(!arg){room('file');return}const v=vOf(arg)||{plate:arg},H=history(arg);title=t('r_file')+' — '+esc(v.plate||arg);body=`<p>${t('type')}: ${esc(v.vtype||'—')} · ${t('brand')}: ${esc(v.brand||'—')} ${esc(v.model||'')} · ${t('year')}: ${esc(v.year||'—')} · ${t('driver')}: ${esc((X.drvRec[v.driverId]||{}).name||v.owner||'—')}</p><p>${t('cost')}: <b>${num(H.reduce((s,e)=>s+(e.cost||0),0))} SAR</b></p>`+tbl([t('time'),t('type'),t('note'),''],H.map(e=>[dtfmt(e.ts),t(e.k),esc(e.t||''),esc(e.s||'')]))}
- $('prt').innerHTML=`<div dir="${dir}"><div class="ph"><div><h1>COMMAND CENTER</h1><div>HIDAYA · Samir Hidaya</div></div><div style="text-align:end"><b>${title}</b><br>${today}</div></div>${body}<div class="sig"><span>${t('prepared')}: ____________</span><span>${t('sign')}: ____________</span></div></div>`;setTimeout(()=>window.print(),120)}
+ if(kind==='file'){if(!arg)return null;const v=vOf(arg)||{plate:arg},H=history(arg);title=t('r_file')+' — '+esc(v.plate||arg);body=`<p>${t('type')}: ${esc(v.vtype||'—')} · ${t('brand')}: ${esc(v.brand||'—')} ${esc(v.model||'')} · ${t('year')}: ${esc(v.year||'—')} · ${t('driver')}: ${esc((X.drvRec[v.driverId]||{}).name||v.owner||'—')}</p><p>${t('cost')}: <b>${num(H.reduce((s,e)=>s+(e.cost||0),0))} SAR</b></p>`+tbl([t('time'),t('type'),t('note'),''],H.map(e=>[dtfmt(e.ts),t(e.k),esc(e.t||''),esc(e.s||'')]))}
+ if(kind==='rep1'){const r=ITEMS.get(arg)||{};const d=X.drvRec[r.drv]||{};title=t('h_rep')+' — '+esc(r.plate||'');body=`<table><tr><th>${t('driver')}</th><td>${esc(drvName(r))}</td></tr><tr><th>${t('phone')}</th><td>${esc(d.phone||'—')}</td></tr><tr><th>${t('plate')}</th><td>${esc(r.plate||'')}</td></tr><tr><th>${t('part')}</th><td>${esc(pn(r.part))}</td></tr><tr><th>${t('note')}</th><td>${esc(r.txt||(Array.isArray(r.pre)?r.pre.map(p=>typeof p==='string'?p:(p&&(p.n||p.name))||'').join('، '):'')||'—')}</td></tr><tr><th>${t('time')}</th><td>${dtfmt(ts(r))}</td></tr><tr><th>${t('status')}</th><td>${t('st_'+(r.st||'new'))}</td></tr>${r.loc?`<tr><th>📍</th><td>https://maps.google.com/?q=${+r.loc.lat},${+r.loc.lng}</td></tr>`:''}</table>`}
+ if(kind==='drv'){const d=X.drvRec[arg]||{};const v=vOf(d.plate)||{};title=t('drvCard')+' — '+esc(d.name||'');body=`<table><tr><th>${t('driver')}</th><td>${esc(d.name||'')}${d.nameEn&&d.nameEn!==d.name?' / '+esc(d.nameEn):''}</td></tr><tr><th>${t('phone')}</th><td>${esc(d.phone||'—')}</td></tr><tr><th>${t('plate')}</th><td>${esc(d.plate||'—')}</td></tr><tr><th>${t('type')}</th><td>${esc(v.vtype||'—')} · ${esc(v.brand||'')} ${esc(v.model||'')}</td></tr><tr><th>${t('att')}</th><td>${esc(v.att||'—')}</td></tr></table>`}
+ if(kind==='map'){title=t('c_map');body=tbl([t('type'),t('plate'),t('driver'),'📍'],[...X.sfl.map(o=>[t('t_drv'),esc(o.plate||''),esc(o.name||''),`https://maps.google.com/?q=${+o.lat},${+o.lng}`]),...X.road.filter(r=>r.lat).map(r=>[t('t_road'),esc(r.plate||''),esc(r.k||''),`https://maps.google.com/?q=${+r.lat},${+r.lng}`])])}
+ if(!title)return null;
+ return {title,dir,html:`<div dir="${dir}" lang="${LG}"><div class="ph"><div><h1>COMMAND CENTER</h1><div>HIDAYA · Samir Hidaya</div></div><div style="text-align:end"><b>${title}</b><br>${today}</div></div>${body}<div class="sig"><span>${t('prepared')}: ____________</span><span>${t('sign')}: ____________</span></div></div>`}}
+let OL=LS.g('cc_ol','')||LG;
+function inLang(l,f){const o=LG;LG=l;try{return f()}finally{LG=o}}
+const OUTK={fleet:'fleet',park:'park',stock:'stock',rep:'rep1',map:'map'};
+function outBar(kind,arg){if(!kind)return '';return `<div class="ob"><span>${t('outLang')}:</span>${[['ar','ع'],['en','EN'],['ur','اردو']].map(x=>`<button class="olb ${OL===x[0]?'on':''}" data-ol="${x[0]}">${x[1]}</button>`).join('')}<button class="tb" data-out="pv" data-k="${kind}" data-a="${esc(arg||'')}">👁 ${t('preview')}</button><button class="tb" data-out="pr" data-k="${kind}" data-a="${esc(arg||'')}">🖨 ${t('printPdf')}</button><button class="tb" data-out="sd" data-k="${kind}" data-a="${esc(arg||'')}">📤 ${t('send')}</button></div>`}
+function printDoc(kind,arg){const d=inLang(OL,()=>docBuild(kind,arg));if(!d){go('file');return}$('prt').innerHTML=d.html;setTimeout(()=>window.print(),120)}
+let H2P=null;function h2p(){return H2P||(H2P=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';s.onload=()=>ok(window.html2pdf);s.onerror=no;document.head.appendChild(s)}))}
+async function sendDoc(kind,arg){const d=inLang(OL,()=>docBuild(kind,arg));if(!d)return go('file');const tmp=document.createElement('div');tmp.innerHTML=d.html;const text=tmp.innerText.replace(/\n{3,}/g,'\n\n').trim();const name=(d.title.replace(/<[^>]+>/g,'').replace(/[\\/:*?"<>|]/g,'-')||'report')+'.pdf';
+ toast(t('making'));try{const lib=await h2p();const box=document.createElement('div');box.className='paper';box.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#000';box.innerHTML=d.html;document.body.appendChild(box);
+  const blob=await lib().set({margin:8,filename:name,html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(box).outputPdf('blob');box.remove();
+  const file=new File([blob],name,{type:'application/pdf'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:d.title.replace(/<[^>]+>/g,''),text:d.title.replace(/<[^>]+>/g,'')});return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();toast(t('pdfSaved'))}catch(e){if(e&&e.name==='AbortError')return;if(navigator.share){try{await navigator.share({title:d.title.replace(/<[^>]+>/g,''),text});return}catch(x){if(x&&x.name==='AbortError')return}}window.open('https://wa.me/?text='+encodeURIComponent(text.slice(0,3500)),'_blank')}}
 function toast(m){const e=$('toast');e.textContent='✓ '+m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let el;
  if(el=q('[data-lg]')){LG=el.dataset.lg;LS.s('cc_lang',LG);applyLang();render();return}
  if(!RUN)return;
- if(el=q('[data-x]')){if(q('#tp'))$('tp').classList.remove('on');else closeRoom();return}
+ if(el=q('[data-x]')){if(q('#tp'))$('tp').classList.remove('on');else back();return}
+ if(el=q('[data-ol]')){OL=el.dataset.ol;LS.s('cc_ol',OL);if(ROOM)room(ROOM,RARG,true);return}
+ if(el=q('[data-out]')){const k=el.dataset.k,a=el.dataset.a||null;if(el.dataset.out==='pv')return go('preview',[k,a]);if(el.dataset.out==='pr')return printDoc(k,a);return sendDoc(k,a)}
+ if(el=q('a[href]'))return;
+ if(el=q('#gqb')){const v=$('gq').value.trim();return go('search',v)}
  if(e.target.id==='tp'){$('tp').classList.remove('on');return}
  if(el=q('[data-world]')){$('tp').classList.remove('on');applyWorld(el.dataset.world,1);return}
  if(el=q('#bth'))return picker();
@@ -468,16 +515,17 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let el;
  if(el=q('#bsnd')){SND=!SND;LS.s('cc_snd',SND?'1':'0');paintTop();return}
  if(el=q('[data-setst]'))return setSt(el.dataset.id,el.dataset.setst);
  if(el=q('[data-print]'))return printDoc(el.dataset.print,el.dataset.arg||(el.dataset.print==='file'&&ROOM==='file'?RARG:null));
- if(el=q('[data-fly]'))return room('map',el.dataset.fly);
- if(el=q('[data-room]'))return room(el.dataset.room);
- if(el=q('[data-app]'))return room('app',el.dataset.app);
+ if(el=q('[data-fly]'))return go('map',el.dataset.fly);
+ if(el=q('[data-room]'))return go(el.dataset.room);
+ if(el=q('[data-app]'))return go('app',el.dataset.app);
  if(el=q('[data-reload]')){const f=$('appfr');if(f)f.src=f.src;return}
  if(el=q('[data-tf]')){TF=el.dataset.tf;return frontF()}
  if(el=q('[data-tw]')){TW=el.dataset.tw;return frontW()}
  if(el=q('[data-scat]')){SCAT=el.dataset.scat;return room('stock')}
- if(el=q('[data-rid]'))return room('rep',el.dataset.rid);
- if(el=q('[data-plate]')){if(el.dataset.plate)room('file',el.dataset.plate);return}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('tp').classList.remove('on');closeRoom()}});
+ if(el=q('[data-scq]')){SQ=el.dataset.scq;SCAT='all';return go('stock')}
+ if(el=q('[data-rid]'))return go('rep',el.dataset.rid);
+ if(el=q('[data-plate]')){if(el.dataset.plate)go('file',el.dataset.plate);return}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('tp').classList.contains('on'))$('tp').classList.remove('on');else if(ROOM)back()}});
 /* ---------- loop ---------- */
 let RUN=false;
 function tickClock(){const d=new Date();$('clk').textContent=d.toLocaleTimeString('en-GB');$('dte').textContent=d.toLocaleDateString(LG==='en'?'en-GB':LG==='ur'?'ur-PK':'ar-EG',{weekday:'long',day:'numeric',month:'long'});
@@ -485,6 +533,7 @@ function tickClock(){const d=new Date();$('clk').textContent=d.toLocaleTimeStrin
 async function loop(){try{await pull()}catch(e){$('live').classList.add('off');console.warn(e)}setTimeout(loop,10000)}
 function startApp(){if(RUN)return;RUN=true;$('app').style.display='flex';applyWorld(W);applyLang();tickClock();setInterval(tickClock,1000);idx();render();loop()}
 applyLang();applyWorld(W);
+$('gq').addEventListener('keydown',e=>{if(e.key==='Enter'&&RUN)go('search',$('gq').value.trim())});
 if(SES&&SES.rt){$('gate').style.display='none';const p=document.createElement('button');p.className='gbtn';p.textContent='▶ ENTER COMMAND';p.style.cssText='position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;padding:0 40px;z-index:85';document.body.appendChild(p);p.onclick=()=>{ac();p.remove();playIntro()}}
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('cmd-sw.js',{scope:'./command'}).catch(()=>{});
 }
