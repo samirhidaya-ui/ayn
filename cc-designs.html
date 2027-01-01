@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COMMAND CENTER — 5 Designs</title>
+<link rel="icon" href="cmd/cc-icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a12;--glass:rgba(12,18,30,.62);--glass2:rgba(18,26,42,.78);--ln:rgba(255,255,255,.12);--tx:#EEF3FA;--mut:#9AA8BD;--a:#FFB347;--a2:#35D0BA;--r:#FF5C6C;--y:#FFC94D;--g:#5BE3A0;--sh:0 18px 50px rgba(0,0,0,.45);--blur:18px;--ovl:linear-gradient(180deg,rgba(4,8,16,.55),rgba(4,8,16,.82));--img:url(cmd/w/cranesn.jpg);--pos:center}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--tx);font-family:'Readex Pro',sans-serif}
+button{font-family:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.num,.lat{font-family:Rajdhani,Oswald,sans-serif;letter-spacing:.04em}
+#world{position:fixed;inset:-3%;background:var(--img) var(--pos)/cover;transition:opacity .9s;animation:kb 40s ease-in-out infinite alternate;z-index:0}
+#world::after{content:"";position:absolute;inset:0;background:var(--ovl)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,1%)}}
+#wfade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:90;transition:opacity .45s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.gl{background:var(--glass);backdrop-filter:blur(var(--blur)) saturate(1.3);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.3);border:1px solid var(--ln);border-radius:20px;box-shadow:var(--sh)}
+#app{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:12px 16px 14px;gap:12px}
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;padding:8px 12px}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr}
+.brand img{width:44px;height:44px;filter:drop-shadow(0 0 12px var(--a))}
+.brand b{font:700 21px Oswald;letter-spacing:.16em}
+.brand small{display:block;font:600 10.5px Rajdhani;letter-spacing:.42em;color:var(--mut)}
+.dsw{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.28);margin-inline:auto}
+.dsw button{min-height:42px;padding:0 12px;border:0;border-radius:10px;background:none;font-size:13px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:6px}
+.dsw button i{font:700 15px Rajdhani;font-style:normal;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(255,255,255,.08)}
+.dsw button.on{background:var(--a);color:#0b0b0b}.dsw button.on i{background:rgba(0,0,0,.18)}
+.tb{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:rgba(0,0,0,.25);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.clk{font:700 26px Rajdhani;color:var(--a);direction:ltr;min-width:96px;text-align:center}
+.live{display:flex;align-items:center;gap:6px;font:700 12px Rajdhani;letter-spacing:.2em;color:var(--g);direction:ltr}.live i{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.3}}
+#stage{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;animation:vin .45s ease}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+/* shared bits */
+.pl{font:700 15px Rajdhani;letter-spacing:.06em;padding:2px 8px;border-radius:8px;background:#121418;border:1px solid rgba(255,255,255,.2);color:#FFD36B;direction:ltr;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.st-new{background:rgba(255,92,108,.16);color:var(--r)}.st-seen{background:rgba(120,170,255,.16);color:#8FB8FF}.st-way{background:rgba(255,201,77,.16);color:var(--y)}.st-done{background:rgba(91,227,160,.16);color:var(--g)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:background .15s,border-color .15s;text-align:start;width:100%}
+.row:hover{background:rgba(255,255,255,.09);border-color:var(--a)}
+.row .m{flex:1;min-width:0}.row .m b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .m span{font-size:12px;color:var(--mut)}
+.ago{font:600 12px Rajdhani;color:var(--mut);white-space:nowrap;direction:ltr}
+.k3d{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));flex:none}
+.kpi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;cursor:pointer;text-align:start;border:1px solid var(--ln);background:var(--glass2);transition:transform .15s,border-color .15s}
+.kpi:hover{transform:translateY(-3px);border-color:var(--a)}
+.kpi b{display:block;font:700 32px/1 Rajdhani;direction:ltr;text-align:start}.kpi span{font-size:12px;color:var(--mut)}
+.sec{font:700 12px Rajdhani;letter-spacing:.2em;color:var(--mut);direction:ltr;text-align:start}
+.scroll{overflow:auto;scrollbar-width:thin}
+.h2{display:flex;align-items:center;gap:10px}.h2 img{width:42px;height:42px;object-fit:contain}.h2 b{font:700 18px Oswald;letter-spacing:.12em;direction:ltr}.h2 small{display:block;font-size:12px;color:var(--mut)}
+/* drawer + modal */
+#drw{position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(560px,94vw);z-index:60;transform:translateX(-105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;display:flex;flex-direction:column;border-radius:0;border-inline-end:1px solid var(--ln)}
+html[dir=rtl] #drw{transform:translateX(105%)}
+#drw.on{transform:none!important;visibility:visible}
+#drw .dh{display:flex;align-items:center;gap:12px;padding:18px}#drw .dh img{width:56px;height:56px}#drw .dh b{flex:1;font-size:20px}
+#drw .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 18px 12px}
+.tabs button{min-height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:rgba(0,0,0,.25);font-size:13px;font-weight:600}.tabs button.on{background:var(--a);color:#0b0b0b;border-color:var(--a)}
+#drw .db{flex:1;padding:0 18px 18px;display:flex;flex-direction:column;gap:8px}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .3s}#shade.on{opacity:1;pointer-events:auto}
+#mdl{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:20px}#mdl.on{display:flex}
+#mdl .mb{width:min(720px,96vw);max-height:88vh;overflow:auto;padding:22px;animation:vin .3s}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:10px 14px;font-size:15px;margin:14px 0}.kv>span:nth-child(odd){color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ab{min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:rgba(255,255,255,.06);font-size:14px;font-weight:600}
+.ab.p{background:var(--a);color:#0b0b0b;border-color:var(--a)}.ab.on{border-color:var(--a);color:var(--a)}
+.qr{display:flex;flex-wrap:wrap;gap:6px}.qr button{padding:8px 12px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.06);font-size:13px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);z-index:95;padding:12px 20px;border-radius:14px;font-weight:600;transition:transform .35s}#toast.on{transform:translateX(-50%)}
+/* theme picker */
+#tp{position:fixed;inset:0;z-index:80;display:none;padding:30px 40px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}#tp.on{display:block}
+#tp h2{font-size:28px;margin-bottom:6px}#tp p{color:#b7c2d3;margin-bottom:20px}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tcard{position:relative;height:230px;border-radius:22px;overflow:hidden;border:2px solid transparent;text-align:start;background:#000;box-shadow:0 20px 40px rgba(0,0,0,.5);transition:transform .2s,border-color .2s}
+.tcard:hover{transform:translateY(-4px)}.tcard.on{border-color:#fff}
+.tcard .ti{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 6s}.tcard:hover .ti{transform:scale(1.08)}
+.tcard .tt{position:absolute;inset:auto 0 0 0;padding:16px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent);color:#fff}
+.tcard .tt b{display:block;font-size:20px}.tcard .tt small{font:700 11px Rajdhani;letter-spacing:.3em;opacity:.8}.tcard .tt span{display:block;font-size:12.5px;opacity:.85;margin-top:4px}
+.tcard .sw{position:absolute;top:12px;inset-inline-start:12px;display:flex;gap:4px}.tcard .sw i{width:18px;height:18px;border-radius:6px;border:1px solid rgba(255,255,255,.4)}
+</style>
+</head>
+<body>
+<div id="world"></div><div id="wfade"></div>
+<div id="app">
+ <div class="top gl">
+  <div class="brand"><img src="cmd/eye.png" alt=""><div><b>COMMAND CENTER</b><small>AIR · SEA · LAND</small></div></div>
+  <div class="dsw" id="dsw" role="tablist"></div>
+  <div class="live"><i></i>LIVE</div>
+  <div class="clk" id="clk">--:--</div>
+  <button class="tb" id="bth"></button>
+  <button class="tb" id="blg"></button>
+ </div>
+ <div id="stage"></div>
+</div>
+<div id="shade"></div>
+<aside id="drw" class="gl" aria-label="module"></aside>
+<div id="mdl"><div class="mb gl" id="mb" role="dialog" aria-modal="true"></div></div>
+<div id="tp"></div>
+<div id="toast" class="gl"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- i18n ---------- */
+let LG='ar';const LI={ar:0,en:1,ur:2};
+const TX={
+d1:['قمرة القيادة','Cockpit','کاک پٹ'],d2:['لوحة العمليات','Ops Board','آپریشن بورڈ'],d3:['الجبهتين','Twin Fronts','دو محاذ'],d4:['الرادار','Radar Scope','ریڈار'],d5:['غرفة الإيجاز','Briefing Room','بریفنگ روم'],
+world:['العالم','World','دنیا'],lang:['عربي','English','اردو'],
+m_rep:['البلاغات','Reports','رپورٹس'],m_need:['النواقص','Shortages','کمی'],m_odo:['العدادات','Odometers','میٹر'],m_oil:['الزيت','Oil','تیل'],m_req:['الطلبات','Requests','درخواستیں'],m_drv:['السواقين','Drivers','ڈرائیورز'],
+m_job:['شغل الورشة','Workshop jobs','ورکشاپ کام'],m_road:['أعطال الطريق','Road breakdowns','راستے کی خرابیاں'],m_wreq:['طلبات الورشة','Workshop requests','ورکشاپ درخواستیں'],m_tech:['الفنيين','Technicians','ٹیکنیشنز'],m_rpt:['التقارير','Reports & print','رپورٹس اور پرنٹ'],m_inc:['جايين الورشة','Coming in','آنے والے'],
+k_on:['سواق أونلاين','Fighters online','آن لائن ڈرائیور'],k_new:['بلاغ جديد','New reports','نئی رپورٹس'],k_run:['شغال في الورشة','Jobs running','جاری کام'],k_wait:['مستني فني','Waiting','انتظار'],k_oil:['زيت مستحق','Oil due','تیل وقت پر'],k_wreq:['طلب مفتوح','Open requests','کھلی درخواستیں'],k_done:['خلص النهارده','Done today','آج مکمل'],
+st_new:['جديد','New','نیا'],st_seen:['شفته','Seen','دیکھ لیا'],st_way:['في الطريق','On the way','راستے میں'],st_done:['اتصلح','Fixed','ٹھیک'],
+all:['الكل','All','سب'],open:['المفتوحة','Open','کھلی'],today:['النهارده','Today','آج'],
+driver:['السواق','Driver','ڈرائیور'],plate:['العربية','Truck','گاڑی'],part:['القطعة','Part','پرزہ'],note:['الملاحظة','Note','نوٹ'],time:['الوقت','Time','وقت'],status:['الحالة','Status','حالت'],media:['مرفقات','Attachments','منسلکات'],tech:['الفني','Technician','ٹیکنیشن'],std:['القياسي','Standard','معیاری'],elapsed:['اللي فات','Elapsed','گزرا'],
+chg:['غيّر الحالة — توصل للسواق فورًا','Change status — driver is notified instantly','حالت بدلیں — ڈرائیور کو فوراً اطلاع'],quick:['رد سريع للسواق','Quick reply to driver','ڈرائیور کو فوری جواب'],
+q1:['تعالى الورشة','Come to workshop','ورکشاپ آؤ'],q2:['استنى مكانك','Wait where you are','وہیں رکو'],q3:['ابعت صورة','Send a photo','تصویر بھیجو'],q4:['رد من عندك','Write a reply','اپنا جواب'],
+toWs:['حوّله للورشة','Send to workshop','ورکشاپ بھیجیں'],print:['طباعة التقرير','Print report','رپورٹ پرنٹ'],del:['مسح','Delete','حذف'],onMap:['على الخريطة','On map','نقشے پر'],
+saved:['اتحفظ واتبعت للسواق','Saved and sent to driver','محفوظ اور ڈرائیور کو بھیج دیا'],sent:['اتبعت','Sent','بھیج دیا'],
+reqAll:['ابعت طلب لكل السواقين','Send request to all drivers','سب ڈرائیورز کو درخواست'],askOdo:['اطلب قراءة العداد دلوقتي','Ask for odometer now','ابھی میٹر ریڈنگ مانگیں'],remind:['فكّر الكل على الواتساب','Remind all on WhatsApp','سب کو واٹس ایپ یاد دہانی'],newLink:['لينك جديد','New link','نیا لنک'],copy:['انسخ اللينك','Copy link','لنک کاپی'],unbind:['فك ربط الجهاز','Unbind device','ڈیوائس ہٹائیں'],
+finish:['خلّصها','Finish','مکمل کریں'],reopen:['رجّعها','Reopen','دوبارہ کھولیں'],assign:['اديها لفني','Assign','سونپیں'],
+brief:['ملخص الموقف','Situation brief','صورتحال'],briefTx:['عربيتين عليهم زيت النهارده (4471، 1991). Sohail متأخر 8 دقايق في 2676. أكتر قطعة اتبلّغ عنها الأسبوع ده: الفرامل (6 مرات). 3 عربيات جايين الورشة — جهّز: 2 فلتر زيت، تيل فرامل، كفر.','Two trucks due for oil today (4471, 1991). Sohail is 8 min over standard on 2676. Most reported part this week: brakes (6). 3 trucks coming in — prepare: 2 oil filters, brake pads, 1 tyre.','آج دو گاڑیوں کا تیل (4471، 1991)۔ Sohail نے 2676 پر 8 منٹ زیادہ لیے۔ اس ہفتے سب سے زیادہ رپورٹ: بریک (6)۔ 3 گاڑیاں آ رہی ہیں — تیار کریں: 2 آئل فلٹر، بریک پیڈ، 1 ٹائر۔'],
+ask:['اسأل: «مين عربيته عليها زيت؟»','Ask: "Whose truck is due for oil?"','پوچھیں: «کس کی گاڑی کا تیل ہے؟»'],
+prep:['جهّز قبل ما يوصلوا','Prepare before arrival','پہنچنے سے پہلے تیار کریں'],events:['آخر الأحداث','Latest events','تازہ واقعات'],
+online:['أونلاين','online','آن لائن'],offline:['مش ظاهر','offline','آف لائن'],reports40:['بلاغات','reports','رپورٹس'],
+pickW:['اختار عالمك','Choose your world','اپنی دنیا چنیں'],pickWs:['كل عالم بيغيّر الصورة والألوان والإضاءة والإحساس كله — والأرقام والتنبيهات بتفضل واضحة','Each world changes the scene, colours, light and mood — numbers and alerts stay clear','ہر دنیا منظر، رنگ، روشنی اور احساس بدلتی ہے — نمبر اور الرٹ واضح رہتے ہیں'],close:['إغلاق','Close','بند'],
+demo:['عرض تجريبي — الأرقام أمثلة','Demo — sample numbers','ڈیمو — مثال کے نمبر'],
+tl_d:['السواقين','DRIVERS','ڈرائیورز'],tl_w:['الورشة','WORKSHOP','ورکشاپ'],deck:['أوامر سريعة','Quick commands','فوری احکامات'],
+ring1:['عاجل','Urgent','فوری'],ring2:['متابعة','Follow-up','فالو اپ'],ring3:['تمام','All good','ٹھیک'],tapBlip:['دوس على أي نقطة تشوف تفاصيلها','Tap any blip for details','تفصیل کے لیے کسی نقطے پر دبائیں']};
+const T=k=>(TX[k]||[k,k,k])[LI[LG]];
+/* ---------- data (sample) ---------- */
+const now=Date.now(),M=6e4;
+const DRV=[['d1','Rajesh Kumar','4471',1],['d2','Jose Santos','2976',1],['d3','Imran Ali','6250',1],['d4','Ahmed Khan','1180',1],['d5','Vijay Singh','2586',1],['d6','Mintu Das','3912',1],['d7','Rasool Khan','7731',0],['d8','Shafiq Ahmed','5520',1],['d9','Maruf Hossain','8841',0],['d10','Robiul Islam','6607',1],['d11','Sanjib Roy','4402',1],['d12','Jasim Uddin','1991',1],['d13','Akil Mia','3358',0],['d14','TRIAL 1','99901',1]].map(d=>({id:d[0],name:d[1],plate:d[2],on:d[3],x:10+Math.random()*80,y:12+Math.random()*76}));
+const REP=[['r1','d1','brake','فرامل — تسريب هوا في الكفر الخلفي','new',5,1,'2 صورة · صوت 0:14'],['r2','d4','engine','مكينة — الحرارة عالية','new',1,1,'صوت 0:09'],['r3','d2','tyre','كاوتش أمامي شمال — خرم','seen',40,2,'1 صورة'],['r4','d3','elec','النور الخلفي مطفي','way',70,3,''],['r5','d5','oth','فحص عام','done',300,3,''],['r6','d6','body','مراية جانبية مكسورة','done',360,2,'1 صورة']].map(r=>({id:r[0],drv:r[1],part:r[2],txt:r[3],st:r[4],ts:now-r[5]*M,pri:r[6],media:r[7]}));
+const NEED=[['n1','d3','مساحات زجاج + مراية',90],['n2','d8','طفاية حريق',200],['n3','d10','مثلث تحذير',400]].map(n=>({id:n[0],drv:n[1],txt:n[2],ts:now-n[3]*M}));
+const ODO=[['d1',416200,60],['d2',288400,120],['d12',114500,200],['d5',350120,300]].map(o=>({drv:o[0],km:o[1],ts:now-o[2]*M}));
+const OIL=[['4471','d1',-300,-2,'due'],['1991','d12',500,12,'due'],['2976','d2',800,20,'soon']].map(o=>({plate:o[0],drv:o[1],km:o[2],d:o[3],st:o[4]}));
+const RQ=[{id:'q1',txt:'ابعتوا صورة للكاوتش الاحتياطي',sent:14,rep:9,ts:now-180*M,on:1}];
+const JOB=[['j1','1991','بطاريات وأقطاب','Ajay',20,'run',8],['j2','6762','غيار زيت','Mesfin',45,'run',23],['j3','2676','كفرات','Sohail',30,'run',38],['j4','4471','فرامل','Sarfraz',40,'run',12],['j5','3340','فحص كمبيوتر','','25','open',20],['j6','5582','فلتر ديزل','Akil',30,'done',180],['j7','7590','إضاءة','Vijay',20,'done',240],['j8','2586','فحص عام','Mintu',60,'done',300]].map(j=>({id:j[0],plate:j[1],j:j[2],tech:j[3],std:+j[4],st:j[5],t0:now-j[6]*M}));
+const ROAD=[{id:'rd1',plate:'8840',k:'عطل مكينة',c:'طريق الجبيل',ts:now-25*M,x:22,y:30}];
+const WREQ=[{id:'w1',txt:'2 فلتر زيت + 1 فلتر هوا',plate:'1991',by:'Mesfin',urg:1,ts:now-30*M},{id:'w2',txt:'تيل فرامل خلفي',plate:'4471',by:'Sarfraz',urg:0,ts:now-15*M}];
+const TECH=['Ajay','Mesfin','Sohail','Sarfraz','Akil','Vijay','Mintu','Sanjib','Jasim','Shafiq','Rasool','Maruf','Robiul'];
+const drv=id=>DRV.find(d=>d.id===id)||{};
+const PART={engine:['محرك','Engine','انجن'],tyre:['كفرات','Tyres','ٹائر'],brake:['فرامل','Brakes','بریک'],elec:['كهرباء','Electrical','بجلی'],body:['صدمة / بودي','Body','باڈی'],oth:['حاجة تانية','Other','دیگر']};
+const pn=k=>(PART[k]||[k,k,k])[LI[LG]];
+const ago=ts=>{const s=(Date.now()-ts)/1e3;return s<60?(LG==='en'?'now':'دلوقتي'):s<3600?Math.floor(s/60)+(LG==='en'?'m':'د'):s<86400?Math.floor(s/3600)+(LG==='en'?'h':'س'):Math.floor(s/86400)+(LG==='en'?'d':'ي')};
+const fmt=ms=>{const s=Math.max(0,ms/1e3|0);return String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const I=n=>'cmd/'+n+'.png';
+const K=()=>({on:DRV.filter(d=>d.on).length,nw:REP.filter(r=>r.st==='new').length,run:JOB.filter(j=>j.st==='run').length,wait:JOB.filter(j=>j.st==='open').length,oil:OIL.filter(o=>o.st==='due').length,wreq:WREQ.length,done:JOB.filter(j=>j.st==='done').length});
+const KP=()=>{const k=K();return [['fighters',k.on,'k_on','drv','var(--tx)'],['note',k.nw,'k_new','rep','var(--r)'],['svc',k.run,'k_run','job','var(--a2)'],['parts',k.wait,'k_wait','job','var(--y)'],['engine',k.oil,'k_oil','oil','var(--r)'],['cart',k.wreq,'k_wreq','wreq','var(--y)'],['tire',k.done,'k_done','tech','var(--g)']]};
+const kpiHTML=(cls='')=>KP().map(k=>`<button class="kpi ${cls}" data-mod="${k[3]}"><img class="k3d" src="${I(k[0])}" alt=""><span><b style="color:${k[4]}">${k[1]}</b><span>${T(k[2])}</span></span></button>`).join('');
+const stc=st=>`<span class="chip st-${st}">${T('st_'+st)}</span>`;
+const repRow=r=>{const d=drv(r.drv);return `<button class="row" data-rep="${r.id}"><span class="pl">${d.plate}</span><span class="m"><b>${pn(r.part)} — ${esc(r.txt)}</b><span>${esc(d.name)}${r.media?' · '+esc(r.media):''}</span></span>${stc(r.st)}<span class="ago">${ago(r.ts)}</span></button>`};
+const jobRow=j=>`<button class="row" data-job="${j.id}"><span class="pl">${j.plate}</span><span class="m"><b>${esc(j.j)}</b><span>${esc(j.tech||'—')}</span></span>${j.st==='run'?`<span class="num tm" data-t0="${j.t0}" style="font-size:18px;color:${(Date.now()-j.t0)/M>j.std?'var(--r)':'var(--a2)'}">${fmt(Date.now()-j.t0)}</span>`:`<span class="ago">${ago(j.t0)}</span>`}</button>`;
+const MODS=[['rep','note'],['need','parts'],['odo','radar'],['oil','engine'],['req','mic'],['drv','fighters'],['inc','rep'],['job','svc'],['road','tire'],['wreq','cart'],['tech','tire'],['rpt','sign']];
+/* ---------- designs ---------- */
+const D={};
+D[1]=()=>`<div class="view" style="display:flex;gap:12px">
+ <nav class="gl scroll" style="width:96px;flex:none;display:flex;flex-direction:column;gap:4px;padding:10px 8px;align-items:center">${MODS.map(m=>`<button data-mod="${m[0]}" style="width:78px;min-height:66px;border:0;border-radius:14px;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--mut)"><img src="${I(m[1])}" alt="" style="width:36px;height:36px;object-fit:contain">${T('m_'+m[0])}</button>`).join('')}</nav>
+ <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+  <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px">${kpiHTML()}</div>
+  <div style="flex:1;min-height:0;display:flex;gap:12px">
+   <section class="gl" style="flex:1;position:relative;overflow:hidden">${mapHTML()}
+    <div class="gl" style="position:absolute;inset:auto 14px 14px 14px;padding:12px 16px;display:flex;gap:12px;align-items:center;border-radius:14px"><b class="lat" style="color:var(--a2);letter-spacing:.2em;direction:ltr">AI</b><span style="font-size:13px;line-height:1.6">${T('briefTx')}</span></div></section>
+   <aside class="gl" id="insp" style="width:400px;flex:none;padding:16px;display:flex;flex-direction:column;gap:8px"></aside>
+  </div></div></div>`;
+D[2]=()=>{const cols=['new','seen','way','done'];return `<div class="view" style="display:flex;gap:12px">
+ <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+  <div class="gl" style="display:flex;gap:6px;padding:8px;flex-wrap:wrap">${MODS.map(m=>`<button class="tb" data-mod="${m[0]}" style="background:none;border-color:transparent"><img src="${I(m[1])}" alt="" style="width:30px;height:30px;object-fit:contain">${T('m_'+m[0])}</button>`).join('')}</div>
+  <section style="flex:1.1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">${cols.map(c=>{const L=REP.filter(r=>r.st===c);return `<div class="gl scroll" data-drop="${c}" style="padding:12px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:8px;font-weight:700">${stc(c)}<span class="num" style="margin-inline-start:auto;font-size:18px;color:var(--mut)">${L.length}</span></div>${L.map(r=>{const d=drv(r.drv);return `<button class="row" draggable="true" data-rep="${r.id}" style="flex-direction:column;align-items:stretch;gap:6px"><span style="display:flex;gap:8px;align-items:center"><span class="pl">${d.plate}</span><b style="font-size:14px">${pn(r.part)}</b><span class="ago" style="margin-inline-start:auto">${ago(r.ts)}</span></span><span style="font-size:12.5px;color:var(--mut)">${esc(r.txt)} · ${esc(d.name)}</span></button>`}).join('')}</div>`}).join('')}</section>
+  <section class="gl" style="flex:1;min-height:0;padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+   <div class="h2"><img src="${I('svc')}" alt=""><div><b>SPECIAL FORCES</b><small>${LG==='en'?'Technician lanes today — red = over standard':'خط الفنيين النهارده — الأحمر عدّى الوقت القياسي'}</small></div></div>
+   <div style="display:flex;font:600 12px Rajdhani;color:var(--mut);padding-inline-start:96px;direction:ltr">${['07','08','09','10','11','12'].map(h=>`<span style="flex:1">${h}:00</span>`).join('')}</div>
+   ${['Ajay','Mesfin','Sohail','Sarfraz','Akil','Vijay'].map((n,i)=>{const js=JOB.filter(j=>j.tech===n);return `<div style="display:flex;align-items:center;gap:10px;height:30px"><span style="width:86px;font-size:13px;font-weight:600">${n}</span><div style="flex:1;position:relative;height:24px;border-radius:8px;background:rgba(0,0,0,.3);direction:ltr">${js.map((j,k)=>{const x=10+((i*13+k*37)%55),w=Math.max(12,j.std/2.2);const late=j.st==='run'&&(Date.now()-j.t0)/M>j.std;return `<button data-job="${j.id}" style="position:absolute;left:${x}%;width:${w}%;top:0;bottom:0;border:0;border-radius:7px;font-size:11px;font-weight:700;color:#0b0b0b;background:${j.st==='done'?'#8E96A8':late?'var(--r)':'var(--a2)'};overflow:hidden;white-space:nowrap;padding:0 6px">${j.plate} ${esc(j.j)}</button>`}).join('')}</div></div>`}).join('')}
+  </section></div>
+ <aside style="width:250px;flex:none;display:flex;flex-direction:column;gap:10px">${kpiHTML()}<button class="ab p" data-act="reqAll">${T('reqAll')}</button></aside></div>`};
+D[3]=()=>`<div class="view" style="display:flex;gap:12px">
+ <section class="gl" style="flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0">
+  <div class="h2"><img src="${I('fighters')}" alt="" style="width:58px;height:58px"><div><b style="color:var(--a)">FIGHTERS</b><small>${K().on} ${T('online')} · ${DRV.length}</small></div></div>
+  <div class="tabs" style="padding:0">${['rep','need','odo','oil','req','drv'].map((m,i)=>`<button class="${i===0?'on':''}" data-mod="${m}">${T('m_'+m)}</button>`).join('')}</div>
+  <div class="scroll" style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start">${REP.map(repRow).join('')}</div></section>
+ <section class="gl" style="width:320px;flex:none;padding:16px;display:flex;flex-direction:column;gap:10px">
+  <div class="sec" style="color:var(--a2)">AI · ${T('brief')}</div><p style="font-size:14px;line-height:1.75">${T('briefTx')}</p>
+  <div class="sec">${T('events')}</div><div class="scroll" style="flex:1;display:flex;flex-direction:column;gap:8px">${evHTML()}</div>
+  <label class="gl" style="display:flex;align-items:center;height:46px;padding:0 12px;border-radius:12px"><input placeholder="${T('ask')}" style="flex:1;background:none;border:0;color:var(--tx);font:13px 'Readex Pro';outline:none"></label></section>
+ <section class="gl" style="flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0">
+  <div class="h2"><img src="${I('svc')}" alt="" style="width:58px;height:58px"><div><b style="color:var(--a2)">SPECIAL FORCES</b><small>${K().run} ${T('k_run')}</small></div></div>
+  <div class="tabs" style="padding:0">${['job','inc','road','wreq','tech'].map((m,i)=>`<button class="${i===0?'on':''}" data-mod="${m}">${T('m_'+m)}</button>`).join('')}</div>
+  <div class="scroll" style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start">${JOB.filter(j=>j.st!=='done').map(j=>`<button class="row" data-job="${j.id}" style="flex-direction:column;align-items:stretch"><span style="display:flex;align-items:center;gap:8px"><b style="font-size:15px">${esc(j.tech||'—')}</b>${j.st==='run'?`<span class="num tm" data-t0="${j.t0}" style="margin-inline-start:auto;font-size:18px;color:${(Date.now()-j.t0)/M>j.std?'var(--r)':'var(--a2)'}">${fmt(Date.now()-j.t0)}</span>`:`<span class="chip st-way" style="margin-inline-start:auto">${T('k_wait')}</span>`}</span><span style="font-size:13px;color:var(--mut)"><span class="pl">${j.plate}</span> ${esc(j.j)}</span><span style="height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,(Date.now()-j.t0)/M/j.std*100)}%;background:${(Date.now()-j.t0)/M>j.std?'var(--r)':'var(--a2)'}"></i></span></button>`).join('')}</div></section></div>`;
+D[4]=()=>{const bl=[...REP.filter(r=>r.st!=='done').map(r=>({t:'rep',id:r.id,ring:r.st==='new'?1:2,lab:drv(r.drv).plate,c:r.st==='new'?'var(--r)':'var(--y)'})),...OIL.map(o=>({t:'oil',id:o.plate,ring:o.st==='due'?1:2,lab:o.plate,c:'var(--y)'})),...JOB.filter(j=>j.st==='run').map(j=>({t:'job',id:j.id,ring:(Date.now()-j.t0)/M>j.std?1:3,lab:j.plate,c:(Date.now()-j.t0)/M>j.std?'var(--r)':'var(--a2)'})),...ROAD.map(r=>({t:'road',id:r.id,ring:1,lab:r.plate,c:'var(--r)'}))];
+ const pos=bl.map((b,i)=>{const a=(i/bl.length)*Math.PI*2+.4,rr=[0,15,26,35][b.ring];return {...b,x:50+Math.cos(a)*rr,y:50+Math.sin(a)*rr}});
+ const orbit=MODS.map((m,i)=>{const a=(i/MODS.length)*Math.PI*2-Math.PI/2;return {m,x:50+Math.cos(a)*47,y:50+Math.sin(a)*46}});
+ return `<div class="view" style="display:flex;gap:12px">
+ <aside style="width:270px;flex:none;display:flex;flex-direction:column;gap:10px">${kpiHTML()}</aside>
+ <section style="flex:1;position:relative;min-width:0">
+  <div style="position:absolute;left:50%;top:50%;width:min(74vh,60vw);aspect-ratio:1;transform:translate(-50%,-50%)">
+   <div style="position:absolute;inset:9%;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#0c1a18 0%,#050b0a 75%);border:2px solid color-mix(in srgb,var(--a2) 60%,transparent);box-shadow:0 0 60px rgba(0,0,0,.6),inset 0 0 60px rgba(0,0,0,.8)">
+    <div style="position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 23.5%,rgba(124,255,200,.22) 23.5% 24%),conic-gradient(from 0deg,rgba(255,255,255,.0),rgba(255,255,255,.0))"></div>
+    <div style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--a2),transparent 16%);opacity:.35;animation:spin 5s linear infinite"></div>
+    <div style="position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.12)"></div><div style="position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(255,255,255,.12)"></div>
+    <img src="cmd/eye.png" alt="" style="position:absolute;left:50%;top:50%;width:13%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 14px var(--a))">
+    ${pos.map(b=>`<button data-${b.t==='rep'?'rep':b.t==='job'?'job':'mod'}="${b.t==='rep'||b.t==='job'?b.id:b.t}" title="${b.lab}" style="position:absolute;left:${(b.x-9)/82*100}%;top:${(b.y-9)/82*100}%;transform:translate(-50%,-50%);border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px"><i style="width:16px;height:16px;border-radius:50%;background:${b.c};box-shadow:0 0 0 5px color-mix(in srgb,${b.c} 25%,transparent),0 0 16px ${b.c};animation:bl 1.6s infinite"></i><span class="pl" style="font-size:12px">${b.lab}</span></button>`).join('')}
+   </div>
+   ${orbit.map(o=>`<button data-mod="${o.m[0]}" style="position:absolute;left:${o.x}%;top:${o.y}%;transform:translate(-50%,-50%);width:86px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;text-shadow:0 2px 6px #000"><img src="${I(o.m[1])}" alt="" style="width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))">${T('m_'+o.m[0])}</button>`).join('')}
+  </div>
+  <div class="gl" style="position:absolute;top:0;inset-inline-end:0;padding:10px 14px;display:flex;flex-direction:column;gap:6px;font-size:12.5px"><span><i class="chip st-new">●</i> ${T('ring1')}</span><span><i class="chip st-way">●</i> ${T('ring2')}</span><span><i class="chip st-done">●</i> ${T('ring3')}</span><span style="color:var(--mut)">${T('tapBlip')}</span></div>
+ </section></div>`};
+D[5]=()=>{const nh=new Date().getHours(),H0=nh-6,H1=nh+1,T0=new Date().setHours(H0,0,0,0),xp=ts=>Math.max(2,Math.min(98,(ts-T0)/((H1-H0)*36e5)*100));
+ const top=REP.map(r=>({k:'rep',id:r.id,ts:r.ts,t:drv(r.drv).plate+' '+pn(r.part),c:r.st==='new'?'var(--r)':r.st==='done'?'var(--g)':'var(--y)'}));
+ const bot=JOB.map(j=>({k:'job',id:j.id,ts:j.t0,t:j.plate+' '+j.j,c:j.st==='done'?'#8E96A8':(Date.now()-j.t0)/M>j.std?'var(--r)':'var(--a2)'}));
+ const card=(e,up,i)=>`<button data-${e.k}="${e.id}" class="gl" style="position:absolute;left:${xp(e.ts)}%;${up?'bottom':'top'}:${14+(i%3)*58}px;transform:translateX(-50%);padding:8px 12px;border-radius:12px;font-size:12.5px;font-weight:600;white-space:nowrap;border-color:${e.c};direction:rtl"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${e.c};margin-inline-end:6px"></i>${esc(e.t)}</button>`;
+ return `<div class="view" style="display:flex;flex-direction:column;gap:12px">
+ <div style="display:flex;gap:12px;height:190px">
+  <section class="gl" style="flex:1.3;padding:20px 24px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden"><div class="sec" style="color:var(--a)">BRIEFING · ${new Date().toLocaleDateString(LG==='en'?'en-GB':'ar-EG',{weekday:'long',day:'numeric',month:'long'})}</div><p style="font-size:17px;line-height:1.8;font-weight:500">${T('briefTx')}</p></section>
+  <section style="flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">${kpiHTML().split('</button>').slice(0,4).join('</button>')+'</button>'}</section></div>
+ <section class="gl" style="flex:1;min-height:0;position:relative;overflow:hidden">
+  <div style="position:absolute;top:14px;inset-inline-start:18px" class="sec">${T('tl_d')} ▲</div><div style="position:absolute;bottom:14px;inset-inline-start:18px" class="sec">${T('tl_w')} ▼</div>
+  <div style="position:absolute;left:3%;right:3%;top:0;bottom:0;direction:ltr">
+   <div style="position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,var(--a),transparent)"></div>
+   ${Array.from({length:H1-H0+1},(_,i)=>`<span class="num" style="position:absolute;left:${i/(H1-H0)*100}%;top:50%;transform:translate(-50%,8px);font-size:13px;color:var(--mut)">${String((H0+i+24)%24).padStart(2,'0')}:00</span><i style="position:absolute;left:${i/(H1-H0)*100}%;top:calc(50% - 6px);width:1px;height:12px;background:var(--mut)"></i>`).join('')}
+   <i style="position:absolute;left:${xp(Date.now())}%;top:8%;bottom:8%;width:2px;background:var(--r);box-shadow:0 0 12px var(--r)"></i>
+   <div style="position:absolute;left:0;right:0;top:0;height:50%">${top.map((e,i)=>card(e,1,i)).join('')}</div>
+   <div style="position:absolute;left:0;right:0;bottom:0;height:50%">${bot.map((e,i)=>card(e,0,i)).join('')}</div>
+  </div></section>
+ <section class="gl" style="display:flex;gap:8px;padding:10px;align-items:center;flex-wrap:wrap"><b class="sec" style="padding:0 8px">${T('deck')}</b>${MODS.map(m=>`<button class="tb" data-mod="${m[0]}"><img src="${I(m[1])}" alt="" style="width:26px;height:26px;object-fit:contain">${T('m_'+m[0])}</button>`).join('')}</section></div>`};
+function mapHTML(){return `<img src="cmd/w/aerial.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:saturate(.6)">
+ <div style="position:absolute;inset:0;background:conic-gradient(from 0deg at 50% 50%,color-mix(in srgb,var(--a2) 40%,transparent),transparent 14%);animation:spin 7s linear infinite;opacity:.35;mix-blend-mode:screen"></div>
+ ${DRV.filter(d=>d.on).map(d=>{const r=REP.find(x=>x.drv===d.id&&x.st!=='done');const c=r?(r.st==='new'?'var(--r)':'var(--y)'):'var(--a2)';return `<button ${r?`data-rep="${r.id}"`:`data-mod="drv"`} title="${esc(d.name)}" style="position:absolute;left:${d.x}%;top:${d.y}%;border:0;background:none;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px"><i style="width:15px;height:15px;border-radius:50%;border:2px solid #fff;background:${c};box-shadow:0 0 0 6px color-mix(in srgb,${c} 25%,transparent),0 0 18px ${c}"></i><span class="pl" style="font-size:11.5px">${d.plate}</span></button>`}).join('')}
+ ${ROAD.map(r=>`<button data-mod="road" style="position:absolute;left:${r.x}%;top:${r.y}%;border:0;background:none;transform:translate(-50%,-50%)"><i style="display:block;width:20px;height:20px;transform:rotate(45deg);background:var(--r);border:2px solid #fff;box-shadow:0 0 18px var(--r)"></i></button>`).join('')}`}
+function evHTML(){const E=[...REP.map(r=>[r.ts,'var(--r)',drv(r.drv).name+' — '+drv(r.drv).plate+' '+pn(r.part),'rep',r.id]),...JOB.map(j=>[j.t0,j.st==='done'?'var(--g)':'var(--a2)',(j.tech||'—')+' — '+j.plate+' '+j.j,'job',j.id]),...WREQ.map(w=>[w.ts,'var(--y)',w.by+': '+w.txt,'mod','wreq'])].sort((a,b)=>b[0]-a[0]);
+ return E.map(e=>`<button data-${e[3]}="${e[4]}" style="display:flex;gap:10px;align-items:flex-start;border:0;background:none;text-align:start;font-size:13px;padding:4px 0"><i style="width:8px;height:8px;margin-top:6px;border-radius:50%;flex:none;background:${e[1]}"></i><span style="flex:1">${esc(e[2])}</span><span class="ago">${ago(e[0])}</span></button>`).join('')}
+/* inspector (design 1) */
+let SEL='r1';
+function insp(){const el=$('#insp');if(!el)return;el.innerHTML=repDetail(SEL,true)}
+function repDetail(id,compact){const r=REP.find(x=>x.id===id);if(!r)return '';const d=drv(r.drv);
+ return `<div style="display:flex;align-items:center;gap:10px"><span class="pl" style="font-size:20px">${d.plate}</span><b style="font-size:19px;flex:1">${pn(r.part)}</b>${stc(r.st)}</div>
+ <div class="kv" style="${compact?'grid-template-columns:100px 1fr;font-size:14px;margin:8px 0':''}"><span>${T('driver')}</span><span>${esc(d.name)}</span><span>${T('note')}</span><span>${esc(r.txt)}</span><span>${T('time')}</span><span>${ago(r.ts)}</span><span>${T('media')}</span><span>${esc(r.media||'—')}</span></div>
+ <div style="font-size:12.5px;color:var(--mut)">${T('chg')}</div>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${['seen','way','done'].map(s=>`<button class="ab ${r.st===s?'on':''}" data-setst="${s}" data-id="${r.id}">${T('st_'+s)}</button>`).join('')}<button class="ab" data-act="toWs" data-id="${r.id}">${T('toWs')}</button></div>
+ <div style="font-size:12.5px;color:var(--mut);margin-top:6px">${T('quick')}</div>
+ <div class="qr">${['q1','q2','q3','q4'].map(q=>`<button data-act="reply">${T(q)}</button>`).join('')}</div>
+ <div class="acts" style="margin-top:auto"><button class="ab p" style="flex:1" data-act="print" data-id="${r.id}">${T('print')}</button><button class="ab" data-act="del" data-id="${r.id}" style="color:var(--r)">${T('del')}</button></div>`}
+/* ---------- drawer modules ---------- */
+let MOD=null,TAB='open';
+function modBody(m){
+ if(m==='rep'){const L=REP.filter(r=>TAB==='all'?1:TAB==='open'?r.st!=='done':r.ts>now-864e5);return tabs(['open','today','all'])+L.map(repRow).join('')}
+ if(m==='need')return NEED.map(n=>{const d=drv(n.drv);return `<div class="row"><span class="pl">${d.plate}</span><span class="m"><b>${esc(n.txt)}</b><span>${esc(d.name)}</span></span><span class="ago">${ago(n.ts)}</span></div>`}).join('')+`<button class="ab p" data-act="print">${T('print')}</button>`;
+ if(m==='odo')return ODO.map(o=>{const d=drv(o.drv);return `<div class="row"><span class="pl">${d.plate}</span><span class="m"><b class="num" style="font-size:18px">${o.km.toLocaleString('en')} km</b><span>${esc(d.name)}</span></span><span class="ago">${ago(o.ts)}</span></div>`}).join('')+`<button class="ab p" data-act="askOdo">${T('askOdo')}</button>`;
+ if(m==='oil')return OIL.map(o=>{const d=drv(o.drv);return `<div class="row"><span class="pl">${o.plate}</span><span class="m"><b>${esc(d.name)}</b><span class="num">${o.km} km · ${o.d} d</span></span><span class="chip ${o.st==='due'?'st-new':'st-way'}">${o.st==='due'?(LG==='en'?'Due':'مستحق'):(LG==='en'?'Soon':'قريب')}</span></div>`}).join('');
+ if(m==='req')return RQ.map(q=>`<div class="row"><span class="m"><b>${esc(q.txt)}</b><span>${q.rep}/${q.sent} ${LG==='en'?'replied':'ردوا'}</span></span><span class="ago">${ago(q.ts)}</span></div>`).join('')+`<button class="ab p" data-act="reqAll">${T('reqAll')}</button>`;
+ if(m==='drv')return DRV.map(d=>`<div class="row"><span class="pl">${d.plate}</span><span class="m"><b>${esc(d.name)}</b><span>${d.on?'🟢 '+T('online'):'⚪ '+T('offline')} · ${REP.filter(r=>r.drv===d.id).length} ${T('reports40')}</span></span><button class="ab" style="min-height:38px" data-act="print">${T('print')}</button><button class="ab" style="min-height:38px" data-act="unbind">${T('unbind')}</button></div>`).join('')+`<div class="acts"><button class="ab p" data-act="remind">${T('remind')}</button><button class="ab" data-act="copy">${T('copy')}</button></div>`;
+ if(m==='inc'){const R=REP.filter(r=>r.st!=='done');return `<div class="sec">${T('prep')}</div>`+[[LG==='en'?'Oil + oil filter + diesel filter':'زيت + فلتر زيت + فلتر ديزل',OIL.length],[pn('brake'),1],[pn('tyre'),1],[pn('engine'),1],[pn('elec'),1]].map(p=>`<div class="row"><b class="num" style="font-size:22px;color:var(--g);min-width:34px">${p[1]}</b><span class="m"><b>${p[0]}</b></span></div>`).join('')+`<div class="sec">${T('m_rep')}</div>`+R.map(repRow).join('')}
+ if(m==='job'){const L=JOB.filter(j=>TAB==='all'?1:TAB==='open'?j.st!=='done':j.st==='done');return tabs(['open','today','all'])+L.map(jobRow).join('')}
+ if(m==='road')return ROAD.map(r=>`<div class="row"><span class="pl">${r.plate}</span><span class="m"><b>${esc(r.k)}</b><span>${esc(r.c)}</span></span><span class="ago">${ago(r.ts)}</span></div>`).join('');
+ if(m==='wreq')return WREQ.map(w=>`<div class="row"><span class="pl">${w.plate}</span><span class="m"><b>${w.urg?'🔴 ':''}${esc(w.txt)}</b><span>${esc(w.by)}</span></span><span class="ago">${ago(w.ts)}</span></div>`).join('');
+ if(m==='tech')return TECH.map(n=>{const r=JOB.filter(j=>j.tech===n&&j.st==='run').length,dn=JOB.filter(j=>j.tech===n&&j.st==='done').length;return `<div class="row"><span class="m"><b>${n}</b><span>${T('k_run')}: ${r} · ${T('k_done')}: ${dn}</span></span><span style="width:120px;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden"><i style="display:block;height:100%;width:${Math.min(100,dn*30+r*15)}%;background:var(--a2)"></i></span></div>`}).join('');
+ if(m==='rpt')return [['m_rep','note'],['m_need','parts'],['m_odo','radar'],['m_oil','engine'],['m_job','svc'],['m_tech','tire']].map(x=>`<button class="row" data-act="print"><img src="${I(x[1])}" alt="" style="width:40px;height:40px;object-fit:contain"><span class="m"><b>${T(x[0])}</b><span>PDF · ${T('lang')}</span></span><span class="chip st-done">${T('print')}</span></button>`).join('');
+ return ''}
+const tabs=a=>`<div class="tabs" style="padding:0 0 6px">${a.map(k=>`<button class="${TAB===k?'on':''}" data-tab="${k}">${T(k)}</button>`).join('')}</div>`;
+function openMod(m){MOD=m;const ic=(MODS.find(x=>x[0]===m)||[0,'note'])[1];$('#drw').innerHTML=`<div class="dh"><img src="${I(ic)}" alt=""><b>${T('m_'+m)}</b><button class="tb" data-close>${T('close')}</button></div><div class="db scroll">${modBody(m)}</div>`;$('#drw').classList.add('on');$('#shade').classList.add('on')}
+function closeAll(){MOD=null;$('#drw').classList.remove('on');$('#shade').classList.remove('on');$('#mdl').classList.remove('on')}
+function openRep(id){if(DS===1&&!MOD){SEL=id;insp();return}$('#mb').innerHTML=repDetail(id)+`<div class="acts"><button class="ab" data-close>${T('close')}</button></div>`;$('#mdl').classList.add('on')}
+function openJob(id){const j=JOB.find(x=>x.id===id);if(!j)return;$('#mb').innerHTML=`<div style="display:flex;align-items:center;gap:10px"><span class="pl" style="font-size:20px">${j.plate}</span><b style="font-size:19px;flex:1">${esc(j.j)}</b></div><div class="kv"><span>${T('tech')}</span><span>${esc(j.tech||'—')}</span><span>${T('std')}</span><span class="num">${j.std} min</span><span>${T('elapsed')}</span><span class="num tm" data-t0="${j.t0}">${fmt(Date.now()-j.t0)}</span></div><div class="acts">${j.st==='done'?`<button class="ab" data-jact="open" data-id="${j.id}">${T('reopen')}</button>`:`<button class="ab p" data-jact="done" data-id="${j.id}">${T('finish')}</button>`}<select class="ab" data-jassign="${j.id}" style="background:rgba(0,0,0,.3)"><option value="">${T('assign')}</option>${TECH.map(t=>`<option ${t===j.tech?'selected':''}>${t}</option>`).join('')}</select><button class="ab" data-close>${T('close')}</button></div>`;$('#mdl').classList.add('on')}
+function toast(m){const t=$('#toast');t.textContent='✓ '+m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+/* ---------- worlds ---------- */
+const WORLDS={
+ port:{n:['ميناء الليل','Night Port','رات کی بندرگاہ'],en:'NIGHT PORT',d:['كرينات منورة على البحر — دهبي وفيروزي على كحلي عميق','Lit cranes over the sea — gold and teal on deep navy','سمندر پر روشن کرینیں — سنہری اور فیروزی'],img:'cranesn',v:{'--bg':'#060a12','--glass':'rgba(10,16,28,.6)','--glass2':'rgba(16,24,40,.78)','--ln':'rgba(255,255,255,.12)','--tx':'#EEF3FA','--mut':'#9AA8BD','--a':'#FFB347','--a2':'#35D0BA','--r':'#FF5C6C','--y':'#FFC94D','--g':'#5BE3A0','--ovl':'linear-gradient(180deg,rgba(4,8,16,.5),rgba(4,8,16,.82))','--pos':'center'}},
+ sunset:{n:['غروب الميناء','Port Sunset','بندرگاہ کا غروب'],en:'PORT SUNSET',d:['شمس نازلة على السفن والمية — برتقالي دافي وأزرق بحري','Sun setting over ships and water — warm orange and ocean blue','جہازوں پر ڈوبتا سورج — گرم نارنجی اور سمندری نیلا'],img:'portcma',v:{'--bg':'#0a1020','--glass':'rgba(14,22,44,.55)','--glass2':'rgba(20,30,58,.74)','--ln':'rgba(255,220,190,.18)','--tx':'#FFF6EE','--mut':'#C9BBB0','--a':'#FF8A4C','--a2':'#5CC8FF','--r':'#FF5470','--y':'#FFC36B','--g':'#7BE8B0','--ovl':'linear-gradient(180deg,rgba(20,10,30,.35),rgba(8,14,34,.8))','--pos':'center 40%'}},
+ desert:{n:['عاصفة الصحرا','Desert Storm','صحرائی طوفان'],en:'DESERT STORM',d:['قافلة على الرمل في عز النهار — فاتح رملي وزيتوني عسكري','A convoy on sand at midday — light sand with military olive','دوپہر میں ریت پر قافلہ — ہلکی ریت اور فوجی زیتونی'],img:'convoy',v:{'--bg':'#e9dfcc','--glass':'rgba(250,243,228,.72)','--glass2':'rgba(255,250,238,.86)','--ln':'rgba(80,60,30,.16)','--tx':'#2A2114','--mut':'#7A6A52','--a':'#6B7B2E','--a2':'#B5762A','--r':'#C2362B','--y':'#B7791F','--g':'#3C7A3A','--ovl':'linear-gradient(180deg,rgba(240,228,205,.25),rgba(233,220,196,.6))','--pos':'center 60%'}},
+ sky:{n:['من الجو','Sky Command','آسمان سے'],en:'SKY COMMAND',d:['تشكيل طيران وسط السحاب — أبيض زجاجي وأزرق ستيل','A jet formation in the clouds — glass white and steel blue','بادلوں میں جیٹ — شیشے جیسا سفید اور اسٹیل نیلا'],img:'f15pair',v:{'--bg':'#dfe7ef','--glass':'rgba(255,255,255,.62)','--glass2':'rgba(255,255,255,.8)','--ln':'rgba(30,50,80,.14)','--tx':'#0F1E33','--mut':'#5B6B82','--a':'#1F6FEB','--a2':'#0EA5A4','--r':'#E02D4B','--y':'#C77700','--g':'#0F9D58','--ovl':'linear-gradient(180deg,rgba(235,242,250,.2),rgba(225,234,244,.55))','--pos':'center'}},
+ night:{n:['العمليات الليلية','Night Ops','رات کا آپریشن'],en:'NIGHT OPS',d:['مقطورة تحت المطر والأضواء — عنبر وأخضر رؤية ليلية','A trailer in rain and lights — amber and night-vision green','بارش اور روشنی میں ٹریلر — عنبری اور نائٹ ویژن سبز'],img:'trailn',v:{'--bg':'#050605','--glass':'rgba(8,10,8,.62)','--glass2':'rgba(14,16,12,.8)','--ln':'rgba(160,255,140,.14)','--tx':'#EAF5E4','--mut':'#93A58C','--a':'#FFB000','--a2':'#7CFF8A','--r':'#FF4D3D','--y':'#FFC640','--g':'#7CFF8A','--ovl':'linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.85))','--pos':'center'}},
+ chrome:{n:['الحديد والكروم','Chrome & Steel','کروم اور اسٹیل'],en:'CHROME & STEEL',d:['وش تريلا أمريكاني — جرافيت وكروم فضي وأحمر','An American rig grille — graphite, chrome silver and red','امریکی ٹرک کا چہرہ — گریفائٹ، کروم اور سرخ'],img:'grille',v:{'--bg':'#0c0d10','--glass':'rgba(20,22,26,.66)','--glass2':'rgba(30,33,38,.82)','--ln':'rgba(220,225,235,.16)','--tx':'#F1F3F6','--mut':'#A3A9B4','--a':'#E8EDF5','--a2':'#FF3B30','--r':'#FF3B30','--y':'#FFB020','--g':'#4CD98A','--ovl':'linear-gradient(180deg,rgba(6,7,9,.55),rgba(6,7,9,.88))','--pos':'center 30%'}}};
+let W='port',DS=1;
+function applyWorld(k,anim){const w=WORLDS[k];W=k;const go=()=>{Object.entries(w.v).forEach(([a,b])=>document.documentElement.style.setProperty(a,b));document.documentElement.style.setProperty('--img',`url(cmd/w/${w.img}.jpg)`);render()};
+ if(anim){$('#wfade').style.opacity=1;setTimeout(()=>{go();$('#wfade').style.opacity=0},460)}else go()}
+function picker(){$('#tp').innerHTML=`<div style="display:flex;align-items:center;gap:12px"><div style="flex:1"><h2>${T('pickW')}</h2><p>${T('pickWs')}</p></div><button class="tb" data-close>${T('close')}</button></div><div class="tgrid">${Object.entries(WORLDS).map(([k,w])=>`<button class="tcard ${k===W?'on':''}" data-world="${k}"><div class="ti" style="background-image:url(cmd/w/${w.img}.jpg)"></div><div class="sw">${['--a','--a2','--r','--glass2'].map(v=>`<i style="background:${w.v[v]}"></i>`).join('')}</div><div class="tt"><small>${w.en}</small><b>${w.n[LI[LG]]}</b><span>${w.d[LI[LG]]}</span></div></button>`).join('')}</div>`;$('#tp').classList.add('on')}
+/* ---------- render ---------- */
+function render(){document.documentElement.lang=LG;document.documentElement.dir=LG==='en'?'ltr':'rtl';
+ $('#dsw').innerHTML=[1,2,3,4,5].map(i=>`<button role="tab" class="${DS===i?'on':''}" data-ds="${i}"><i>${i}</i>${T('d'+i)}</button>`).join('');
+ $('#bth').innerHTML=`🌍 ${T('world')}: ${WORLDS[W].n[LI[LG]]}`;$('#blg').textContent='🌐 '+['عربي','English','اردو'][LI[LG]];
+ $('#stage').innerHTML=D[DS]();insp();if(MOD)openMod(MOD)}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let el;
+ if(el=q('[data-close]'))return q('#tp')?$('#tp').classList.remove('on'):closeAll();
+ if(e.target.id==='shade'||e.target.id==='mdl'||e.target.id==='tp'){$('#tp').classList.remove('on');return closeAll()}
+ if(el=q('[data-ds]')){DS=+el.dataset.ds;closeAll();return render()}
+ if(el=q('[data-world]')){$('#tp').classList.remove('on');return applyWorld(el.dataset.world,1)}
+ if(el=q('#bth'))return picker();
+ if(el=q('#blg')){LG=LG==='ar'?'en':LG==='en'?'ur':'ar';return render()}
+ if(el=q('[data-tab]')){TAB=el.dataset.tab;return openMod(MOD)}
+ if(el=q('[data-setst]')){const r=REP.find(x=>x.id===el.dataset.id);r.st=el.dataset.setst;toast(T('saved'));render();if($('#mdl').classList.contains('on'))openRep(r.id);return}
+ if(el=q('[data-jact]')){const j=JOB.find(x=>x.id===el.dataset.id);j.st=el.dataset.jact==='done'?'done':'open';toast(T('sent'));closeAll();return render()}
+ if(el=q('[data-act]')){const a=el.dataset.act;if(a==='del'){const i=REP.findIndex(x=>x.id===el.dataset.id);if(i>=0)REP.splice(i,1);SEL=(REP[0]||{}).id;closeAll();render()}else if(a==='toWs'){const r=REP.find(x=>x.id===el.dataset.id);JOB.push({id:'j'+Date.now(),plate:drv(r.drv).plate,j:pn(r.part),tech:'',std:30,st:'open',t0:Date.now()});r.st='seen';render()}return toast(a==='print'?'PDF — '+T('lang'):T('sent'))}
+ if(el=q('[data-rep]'))return openRep(el.dataset.rep);
+ if(el=q('[data-job]'))return openJob(el.dataset.job);
+ if(el=q('[data-mod]')){TAB='open';return openMod(el.dataset.mod)}});
+document.addEventListener('change',e=>{const s=e.target.closest('[data-jassign]');if(s&&s.value){const j=JOB.find(x=>x.id===s.dataset.jassign);j.tech=s.value;if(j.st==='open'){j.st='run';j.t0=Date.now()}toast(T('sent'));closeAll();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#tp').classList.remove('on');closeAll()}});
+/* drag & drop on ops board */
+document.addEventListener('dragstart',e=>{const r=e.target.closest('[data-rep]');if(r)e.dataTransfer.setData('text',r.dataset.rep)});
+document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.preventDefault()});
+document.addEventListener('drop',e=>{const c=e.target.closest('[data-drop]');if(!c)return;e.preventDefault();const r=REP.find(x=>x.id===e.dataTransfer.getData('text'));if(r){r.st=c.dataset.drop;toast(T('saved'));render()}});
+setInterval(()=>{const d=new Date();$('#clk').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'});document.querySelectorAll('.tm[data-t0]').forEach(el=>el.textContent=fmt(Date.now()-+el.dataset.t0))},1000);
+const st=document.createElement('style');st.textContent='@keyframes spin{to{transform:rotate(360deg)}}';document.head.appendChild(st);
+applyWorld('port');
+})();
+</script>
+</body>
+</html>
