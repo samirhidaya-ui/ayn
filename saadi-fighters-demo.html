@@ -601,7 +601,7 @@ function actScreen(fromBack){setDir();var h=hdr(t('actT'));
  $('#actb').innerHTML=h;stack=['lang'];show('act',false);
  var ag=$('#actgo');if(ag)ag.onclick=findScreen;
  var cg=$('#codego');if(cg)cg.onclick=function(){var v=($('#codein').value||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(v.length<4)return;S.code=v;LS.s('code',v);findScreen()}}
-function findScreen(){$('#findb').innerHTML=hdr(t('findT'))+'<p class="mut">'+t('findP')+'</p><input class="fld" id="pin" inputmode="numeric" autocomplete="off" placeholder="4471"><div id="fres" style="display:flex;flex-direction:column;gap:8px"><div class="spin"></div></div>';show('find');
+function findScreen(){$('#findb').innerHTML=hdr(t('findT'))+'<p class="mut">'+t('findP')+'</p><input class="fld" id="pin" inputmode="numeric" autocomplete="off" placeholder="4471" value="4471"><div id="fres" style="display:flex;flex-direction:column;gap:8px"><div class="spin"></div></div>';show('find');setTimeout(function(){var i=document.getElementById('pin');if(i&&i.value)i.dispatchEvent(new Event('input',{bubbles:true}))},300);
  var pin=$('#pin');setTimeout(function(){try{pin.focus()}catch(e){}},300);
  function draw(){var q=dg(pin.value),tq=pin.value.trim().toLowerCase(),R=S.roster||[];var res=!q&&!tq?[]:R.filter(function(r){return (q&&dg(r.p).indexOf(q)>=0)||(!q&&tq&&String(r.n).toLowerCase().indexOf(tq)>=0)}).slice(0,12);
   $('#fres').innerHTML=(!q&&!tq)?'':res.length?res.map(function(r){return '<button class="who" data-id="'+esc(r.id)+'"><span class="plate">'+esc(dg(r.p)||r.p)+'</span><span><b>'+esc(r.n)+'</b><span class="mut" style="direction:ltr">'+esc(r.a||'')+'</span></span>'+(r.t?'<span class="lk">🔒 '+t('taken')+'</span>':'')+'</button>'}).join(''):'<p class="mut">'+t('noRes')+'</p>'}
